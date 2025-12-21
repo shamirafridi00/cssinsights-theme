@@ -8,6 +8,11 @@ Text Domain: cssinsights-theme
 */
 
 /* Basic Reset & Typography (Epic 1/3) */
+html {
+    scroll-behavior: smooth;
+    /* Smooth scrolling for TOC links */
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
     line-height: 1.6;
@@ -17,7 +22,8 @@ body {
 }
 
 .container {
-    max-width: 1200px; /* Wider for 3 columns */
+    max-width: 1200px;
+    /* Wider for 3 columns */
     margin: 0 auto;
     padding: 2rem;
 }
@@ -30,14 +36,17 @@ img {
 /* Iteration 3.3: Lesson Layout Grid */
 .lesson-layout {
     display: grid;
-    grid-template-columns: 1fr; /* Mobile default: stack */
+    grid-template-columns: 1fr;
+    /* Mobile default: stack */
     gap: 2rem;
 }
 
 @media (min-width: 992px) {
     .lesson-layout {
-        grid-template-columns: 250px 1fr 250px; /* Sidebar - Content - Sidebar */
+        grid-template-columns: 250px 1fr 250px;
+        /* Sidebar - Content - Sidebar */
         align-items: start;
+        /* Important for sticky to work */
     }
 }
 
@@ -46,8 +55,18 @@ img {
     background: #fff;
     padding: 1.5rem;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     font-size: 0.9rem;
+
+    /* Sticky Sidebar Logic */
+    position: -webkit-sticky;
+    position: sticky;
+    top: 2rem;
+    /* Stick 2rem from top of viewport */
+    max-height: calc(100vh - 4rem);
+    /* Prevent sidebar being taller than screen */
+    overflow-y: auto;
+    /* Scroll sidebar internally if too tall */
 }
 
 .lesson-sidebar h3 {
@@ -65,8 +84,9 @@ img {
     background: #fff;
     padding: 3rem;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    min-width: 0; /* Prevent grid blowout */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+    /* Prevent grid blowout */
 }
 
 /* Images in content */
@@ -74,7 +94,7 @@ img {
     display: block;
     margin: 2rem auto;
     border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* Markdown Typography defaults */
@@ -83,16 +103,21 @@ img {
     border-bottom: 1px solid #eee;
     padding-bottom: 0.5rem;
 }
+
 .lesson-content h3 {
     margin-top: 2rem;
 }
+
 .lesson-content p {
     margin-bottom: 1.5rem;
 }
-.lesson-content ul, .lesson-content ol {
+
+.lesson-content ul,
+.lesson-content ol {
     margin-bottom: 1.5rem;
     padding-left: 1.5rem;
 }
+
 .lesson-content blockquote {
     border-left: 4px solid #3498db;
     margin: 1.5rem 0;
@@ -101,6 +126,7 @@ img {
     color: #555;
     font-style: italic;
 }
+
 .lesson-content pre {
     background: #2d3436;
     color: #dfe6e9;

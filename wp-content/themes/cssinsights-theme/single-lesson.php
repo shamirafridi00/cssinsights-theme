@@ -90,30 +90,68 @@
             ?>
         </aside>
 
-        <!-- Main Content -->
+        <!-- Main Content (Modified for TOC) -->
         <main class="lesson-content">
             <?php 
+            $toc_items = []; // Store headings for TOC
+
             if ($markdown) {
-                // Iteration 3.2: Auto-convert bare image URLs to Markdown images
-                // Regex looks for lines starting with http/s and ending with image extension
+                // 1. Auto-convert bare image URLs (Iter 3.2)
                 $markdown = preg_replace(
                     '/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp)(\?\S*)?$/m', 
                     '![]($0)', 
                     $markdown
                 );
 
+                // 2. Render HTML
                 $Parsedown = new Parsedown();
-                echo $Parsedown->text($markdown);
+                $html = $Parsedown->text($markdown);
+
+                // 3. Post-process HTML to find Headings and inject IDs (Iter 3.6)
+                // Matches <h2>Title</h2> or <h3>Title</h3>
+                $html = preg_replace_callback(
+                    '/(<h([2-3])>)(.*?)(<\/h[2-3]>)/i',
+                    function ($matches) use (&$toc_items) {
+                        $level = $matches[2]; // 2 or 3
+                        $text  = strip_tags($matches[3]);
+                        $slug  = sanitize_title($text);
+                        
+                        // Add to TOC array
+                        $toc_items[] = [
+                            'level' => $level,
+                            'text'  => $text,
+                            'slug'  => $slug
+                        ];
+
+                        // Return modified heading with ID
+                        return "<h$level id=\"$slug\">" . $matches[3] . "</h$level>";
+                    },
+                    $html
+                );
+
+                echo $html;
             } else {
                 echo '<p>No content entered.</p>';
             }
             ?>
         </main>
 
-        <!-- Right Sidebar: TOC -->
+        <!-- Right Sidebar: TOC (Iter 3.6) -->
         <aside class="lesson-sidebar right-sidebar">
             <h3>In this article</h3>
-            <p><em>(TOC coming soon)</em></p>
+            <?php if (!empty($toc_items)) : ?>
+                <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9em;">
+                    <?php foreach ($toc_items as $item) : ?>
+                        <li style="margin-bottom: 0.5rem; padding-left: <?php echo ($item['level'] == 3) ? '1rem' : '0'; ?>;">
+                            <a href="#<?php echo esc_attr($item['slug']); ?>" style="text-decoration: none; color: #555; display: block; border-left: 2px solid transparent; padding-left: 8px;">
+                                <?php echo esc_html($item['text']); ?>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else : ?>
+                <p><em>No sections found.</em></p>
+            <?php endif; ?>
         </aside>
     </div>
         </article>
