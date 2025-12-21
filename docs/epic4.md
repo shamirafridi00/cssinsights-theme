@@ -130,7 +130,7 @@ Goal: Ensure entire site works perfectly on phones and tablets.
 
 ***
 
-## Iteration 4.10 – Navigation and Template Documentation
+## Iteration 4.10 – Navigation and Template Documentation [x]
 
 Goal: Document all site navigation patterns and template responsibilities.
 
