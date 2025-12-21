@@ -90,7 +90,7 @@ Goal: Add a consistent footer with useful links and site information.
 
 ---
 
-## Iteration 4.7 – Archive Lessons Page
+## Iteration 4.7 – Archive Lessons Page [x]
 
 Goal: Create a general lessons archive that shows all lessons regardless of subject.
 
