@@ -40,9 +40,9 @@
                     <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
                     <ul class="space-y-4 text-sm list-none p-0">
                         <li><a href="<?php echo home_url('/lessons'); ?>" class="hover:text-blue-500 transition-colors">All Lessons</a></li>
-                        <li><a href="#" class="hover:text-blue-500 transition-colors">About Us</a></li>
-                        <li><a href="#" class="hover:text-blue-500 transition-colors">Contact Support</a></li>
-                        <li><a href="#" class="hover:text-blue-500 transition-colors">Privacy Policy</a></li>
+                        <li><a href="<?php echo home_url('/about'); ?>" class="hover:text-blue-500 transition-colors">About Us</a></li>
+                        <li><a href="<?php echo home_url('/contact'); ?>" class="hover:text-blue-500 transition-colors">Contact Us</a></li>
+                        <li><a href="<?php echo home_url('/privacy-policy'); ?>" class="hover:text-blue-500 transition-colors">Privacy Policy</a></li>
                     </ul>
                 </div>
 
