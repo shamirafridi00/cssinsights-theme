@@ -74,50 +74,44 @@
                 <!-- Fallback if menu not set -->
                 <?php if (!has_nav_menu('primary-menu')) : ?>
                     <ul class="flex items-center gap-8 list-none">
-                        <li><a href="<?php echo home_url(); ?>" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Home</a></li>
-                        <li><a href="<?php echo home_url(); ?>#subjects" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Subjects</a></li>
-                        <li><a href="<?php echo home_url(); ?>/lessons" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Lessons</a></li>
-                        <li><a href="<?php echo home_url(); ?>/css-syllabus" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Syllabus</a></li>
-                        <li><a href="<?php echo home_url(); ?>/past-papers" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Past Papers</a></li>
-                        <li><a href="<?php echo home_url(); ?>/about" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">About</a></li>
-                        <li><a href="<?php echo home_url(); ?>/contact" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Contact</a></li>
+                        <li><a href="<?php echo home_url(); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Home</a></li>
+                        <li><a href="<?php echo home_url(); ?>#subjects" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Subjects</a></li>
+                        <li><a href="<?php echo get_post_type_archive_link('lesson'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Lessons</a></li>
+                        <li><a href="<?php echo get_post_type_archive_link('syllabus'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Syllabus</a></li>
+                        <li><a href="<?php echo get_post_type_archive_link('past_paper'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Past Papers</a></li>
+                        <li><a href="<?php echo home_url('/about'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">About</a></li>
+                        <li><a href="<?php echo home_url('/contact'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Contact</a></li>
                     </ul>
                 <?php endif; ?>
             </div>
 
-            <!-- Header Actions & Minimalist Search -->
-            <div class="flex items-center gap-4 relative">
-                <!-- Inline Expandable Search -->
-                <div class="flex items-center">
-                    <div :class="searchOpen ? 'w-64 lg:w-96 opacity-100 mr-2' : 'w-0 opacity-0 overflow-hidden'" 
-                         class="transition-all duration-300 ease-in-out relative">
-                        <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+            <!-- Header Actions & Search -->
+            <div class="flex items-center gap-4">
+                <!-- Overlay Search (Doesn't push layout) -->
+                <div class="relative flex items-center justify-end">
+                    <div :class="searchOpen ? 'w-64 lg:w-96 opacity-100 pointer-events-auto' : 'w-0 opacity-0 pointer-events-none'" 
+                         class="absolute right-full mr-4 transition-all duration-500 ease-elastic">
+                        <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="relative">
                             <input type="search" ref="searchInput" name="s" 
-                                   placeholder="Search lessons..." 
-                                   class="w-full bg-slate-100 border-none rounded-full py-2 pl-4 pr-10 text-sm focus:ring-2 focus:ring-blue-500/20 transition-all"
+                                   placeholder="Search assets..." 
+                                   class="w-full bg-slate-100 border-2 border-slate-200 rounded-2xl py-2 pl-4 pr-10 text-sm focus:border-blue-500 focus:bg-white focus:ring-0 transition-all shadow-xl"
                                    value="<?php echo get_search_query(); ?>">
                             <input type="hidden" name="post_type" value="lesson">
+                            <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                         </form>
                     </div>
+                    
                     <button @click="toggleSearch" 
-                            class="p-2 text-slate-500 hover:text-slate-900 transition-colors rounded-full hover:bg-slate-100" 
+                            class="p-2.5 text-slate-500 hover:text-blue-600 transition-all rounded-2xl hover:bg-blue-50 relative z-10" 
                             aria-label="Toggle Search">
-                        <svg v-if="!searchOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        <svg v-else class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
+                        <svg v-if="!searchOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        <svg v-else class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
-
-                    <a href="#newsletter" class="hidden lg:flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white text-xs font-bold rounded-full hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/20 uppercase tracking-widest">
-                        Join Community
-                    </a>
                 </div>
 
                 <!-- Mobile Menu Toggle -->
                 <button @click="mobileMenuOpen = !mobileMenuOpen" 
-                        class="md:hidden p-2 text-slate-500 hover:text-slate-900 transition-colors rounded-full hover:bg-slate-100" 
+                        class="md:hidden p-2.5 text-slate-500 hover:text-slate-900 transition-colors rounded-2xl hover:bg-slate-100" 
                         aria-label="Menu">
                     <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
                     <svg v-else class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -149,11 +143,11 @@
                     <ul class="flex flex-col gap-6 list-none">
                         <li><a href="<?php echo home_url(); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Home</a></li>
                         <li><a href="<?php echo home_url(); ?>#subjects" class="text-lg font-bold text-slate-900 tracking-tight">Subjects</a></li>
-                        <li><a href="<?php echo home_url(); ?>/lessons" class="text-lg font-bold text-slate-900 tracking-tight">Lessons</a></li>
-                        <li><a href="<?php echo home_url(); ?>/css-syllabus" class="text-lg font-bold text-slate-900 tracking-tight">Syllabus</a></li>
-                        <li><a href="<?php echo home_url(); ?>/past-papers" class="text-lg font-bold text-slate-900 tracking-tight">Past Papers</a></li>
-                        <li><a href="<?php echo home_url(); ?>/about" class="text-lg font-bold text-slate-900 tracking-tight">About</a></li>
-                        <li><a href="<?php echo home_url(); ?>/contact" class="text-lg font-bold text-slate-900 tracking-tight">Contact</a></li>
+                        <li><a href="<?php echo get_post_type_archive_link('lesson'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Lessons</a></li>
+                        <li><a href="<?php echo get_post_type_archive_link('syllabus'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Syllabus</a></li>
+                        <li><a href="<?php echo get_post_type_archive_link('past_paper'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Past Papers</a></li>
+                        <li><a href="<?php echo home_url('/about'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">About</a></li>
+                        <li><a href="<?php echo home_url('/contact'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Contact</a></li>
                     </ul>
                 <?php endif; ?>
             </div>
