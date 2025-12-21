@@ -23,12 +23,11 @@
                 <h1 class="entry-title" style="font-size: 2.5rem; margin: 0;"><?php the_title(); ?></h1>
             </header>
 
-            <div class="entry-content">
+            <div class="entry-content lesson-content">
                 <?php 
-                // For Epic 2, we just dump the raw markdown to verify data flow.
-                // Epic 3 will handle rendering.
                 if ($markdown) {
-                    echo '<pre style="background: #eee; padding: 1rem; white-space: pre-wrap;">' . esc_html($markdown) . '</pre>';
+                    $Parsedown = new Parsedown();
+                    echo $Parsedown->text($markdown);
                 } else {
                     echo '<p>No content entered.</p>';
                 }
