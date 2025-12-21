@@ -90,15 +90,7 @@ while (have_posts()) : the_post();
         <div class="max-w-[1440px] mx-auto px-6 py-10 lg:py-16">
             <div class="max-w-4xl">
                 <!-- Breadcrumbs -->
-                <nav class="flex items-center text-sm font-medium text-slate-500 mb-6 space-x-2">
-                    <a href="<?php echo home_url(); ?>" class="hover:text-slate-900 transition-colors">Home</a>
-                    <span class="text-gray-300">/</span>
-                    <?php if ($subject_term): ?>
-                        <a href="<?php echo get_term_link($subject_term); ?>" class="hover:text-slate-900 transition-colors"><?php echo esc_html($subject_term->name); ?></a>
-                        <span class="text-gray-300">/</span>
-                    <?php endif; ?>
-                    <span class="text-slate-900">Lesson <?php echo esc_html($chapter); ?></span>
-                </nav>
+                <?php cssi_breadcrumbs(); ?>
 
                 <!-- Title -->
                 <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">

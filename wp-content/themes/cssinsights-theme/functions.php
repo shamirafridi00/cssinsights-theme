@@ -164,3 +164,43 @@ function cssi_adjust_archive_queries($query) {
     }
 }
 add_action('pre_get_posts', 'cssi_adjust_archive_queries');
+
+/**
+ * Site-wide Breadcrumbs (Iteration 4.8)
+ */
+function cssi_breadcrumbs() {
+    $home_url = home_url();
+    echo '<nav class="flex items-center text-sm font-medium text-slate-500 mb-6 space-x-2">';
+    echo '<a href="' . $home_url . '" class="hover:text-slate-900 transition-colors">Home</a>';
+    
+    if (is_post_type_archive('lesson')) {
+        echo '<span class="text-gray-300">/</span>';
+        echo '<span class="text-slate-900">All Lessons</span>';
+    } 
+    elseif (is_tax('subject')) {
+        echo '<span class="text-gray-300">/</span>';
+        echo '<a href="' . $home_url . '/lessons" class="hover:text-slate-900 transition-colors">Lessons</a>';
+        echo '<span class="text-gray-300">/</span>';
+        echo '<span class="text-slate-900">' . single_term_title('', false) . '</span>';
+    } 
+    elseif (is_singular('lesson')) {
+        echo '<span class="text-gray-300">/</span>';
+        echo '<a href="' . $home_url . '/lessons" class="hover:text-slate-900 transition-colors">Lessons</a>';
+        
+        $terms = get_the_terms(get_the_ID(), 'subject');
+        if ($terms && !is_wp_error($terms)) {
+            $term = $terms[0];
+            echo '<span class="text-gray-300">/</span>';
+            echo '<a href="' . get_term_link($term) . '" class="hover:text-slate-900 transition-colors">' . esc_html($term->name) . '</a>';
+        }
+        
+        echo '<span class="text-gray-300">/</span>';
+        echo '<span class="text-slate-900">Lesson ' . esc_html(get_post_meta(get_the_ID(), 'chapter_number', true)) . '</span>';
+    }
+    elseif (is_search()) {
+        echo '<span class="text-gray-300">/</span>';
+        echo '<span class="text-slate-900">Search Results</span>';
+    }
+    
+    echo '</nav>';
+}

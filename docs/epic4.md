@@ -104,7 +104,7 @@ Goal: Create a general lessons archive that shows all lessons regardless of subj
 
 ***
 
-## Iteration 4.8 – Breadcrumbs Implementation Site-wide
+## Iteration 4.8 – Breadcrumbs Implementation Site-wide [x]
 
 Goal: Consistent breadcrumbs on all pages help users understand their location.
 

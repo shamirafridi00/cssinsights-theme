@@ -10,11 +10,7 @@ $lesson_count = $current_term->count;
         <div class="max-w-[1440px] mx-auto px-6">
             <div class="max-w-4xl">
                 <!-- Breadcrumbs -->
-                <nav class="flex items-center text-sm font-medium text-slate-500 mb-6 space-x-2">
-                    <a href="<?php echo home_url(); ?>" class="hover:text-slate-900 transition-colors">Home</a>
-                    <span class="text-gray-300">/</span>
-                    <span class="text-slate-900">Subjects</span>
-                </nav>
+                <?php cssi_breadcrumbs(); ?>
 
                 <h1 class="text-4xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
                     <?php echo esc_html($subject_name); ?>
