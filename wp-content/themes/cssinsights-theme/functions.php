@@ -63,6 +63,76 @@ function cssi_register_subject_taxonomy() {
 add_action('init', 'cssi_register_subject_taxonomy');
 
 /**
+ * Register Academic Custom Post Types (Iteration 7.1/2)
+ */
+function cssi_register_academic_cpts() {
+    // Syllabus CPT
+    register_post_type('syllabus', [
+        'labels' => [
+            'name' => 'Syllabus',
+            'singular_name' => 'Syllabus',
+            'menu_name' => 'CSS Syllabus',
+            'add_new' => 'Add New Syllabus',
+            'all_items' => 'All Syllabus',
+        ],
+        'public' => true,
+        'has_archive' => true,
+        'menu_position' => 20,
+        'menu_icon' => 'dashicons-media-text',
+        'show_in_rest' => true,
+        'supports' => ['title', 'editor', 'author', 'revisions'],
+        'rewrite' => ['slug' => 'css-syllabus'],
+    ]);
+
+    // Past Papers CPT
+    register_post_type('past_paper', [
+        'labels' => [
+            'name' => 'Past Papers',
+            'singular_name' => 'Past Paper',
+            'menu_name' => 'Past Papers',
+            'add_new' => 'Add New Paper',
+        ],
+        'public' => true,
+        'has_archive' => true,
+        'menu_position' => 21,
+        'menu_icon' => 'dashicons-archive',
+        'show_in_rest' => true,
+        'supports' => ['title', 'editor', 'author', 'revisions'],
+        'rewrite' => ['slug' => 'past-papers'],
+    ]);
+}
+add_action('init', 'cssi_register_academic_cpts');
+
+// Connect them to Subject Taxonomy
+function cssi_add_taxonomies_to_academic_cpts() {
+    register_taxonomy_for_object_type('subject', 'syllabus');
+    register_taxonomy_for_object_type('subject', 'past_paper');
+}
+add_action('init', 'cssi_add_taxonomies_to_academic_cpts');
+
+/**
+ * Past Paper Meta Boxes (Year)
+ */
+function cssi_add_past_paper_meta() {
+    add_meta_box('cssi_pp_details', 'Paper Details', 'cssi_render_pp_meta', 'past_paper', 'side');
+}
+add_action('add_meta_boxes', 'cssi_add_past_paper_meta');
+
+function cssi_render_pp_meta($post) {
+    $year = get_post_meta($post->ID, '_pp_year', true);
+    wp_nonce_field('cssi_pp_save', 'cssi_pp_nonce');
+    echo '<label for="pp_year">Examination Year</label>';
+    echo '<input type="number" id="pp_year" name="pp_year" value="'.esc_attr($year).'" class="widefat" placeholder="e.g. 2024">';
+}
+
+function cssi_save_pp_meta($post_id) {
+    if (!isset($_POST['cssi_pp_nonce']) || !wp_verify_nonce($_POST['cssi_pp_nonce'], 'cssi_pp_save')) return;
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+    if (isset($_POST['pp_year'])) update_post_meta($post_id, '_pp_year', sanitize_text_field($_POST['pp_year']));
+}
+add_action('save_post', 'cssi_save_pp_meta');
+
+/**
  * Native Meta Boxes for Lessons (Replaces ACF)
  */
 function cssi_add_lesson_meta_boxes() {
@@ -446,4 +516,58 @@ function cssi_moderation_message($message) {
                 </div>
             </div>';
 }
-// Note: This filter depends on how the comment list is rendered.
+/**
+ * Smart Academic Formatter (Iteration 7.1/2)
+ * Converts raw PDF text into pro-level layouts for Papers and Syllabus
+ */
+function cssi_smart_academic_formatter($content) {
+    if (empty($content)) return $content;
+    
+    $post_type = get_post_type();
+    
+    // Header Detection (Common for both)
+    // 1. Title/Paper Header Section
+    $content = preg_replace(
+        '/PAPER:\s*([^\(]*)\s*\((.*)MARKS\)/i',
+        '<div class="mb-12 p-10 rounded-[2.5rem] bg-slate-900 text-white shadow-2xl skew-x-[-1deg]"><h2 class="text-4xl lg:text-5xl font-black tracking-tighter uppercase mb-4 skew-x-[1deg]">$1</h2><div class="flex items-center gap-3 text-blue-400 font-bold uppercase tracking-[0.2em] text-xs skew-x-[1deg]"><span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> Total Marks: $2</div></div>',
+        $content
+    );
+
+    // 2. Part/Section Header
+    $content = preg_replace(
+        '/(Part|Section)\s*-\s*([A-Z0-9])\s*\((.*)\)/i',
+        '<div class="mt-16 mb-10 group"><div class="flex items-center gap-4 mb-4"><div class="h-px bg-blue-100 flex-grow"></div><span class="px-6 py-2 rounded-2xl bg-blue-50 text-blue-600 font-black text-sm uppercase tracking-widest border border-blue-100">$1 $2</span><div class="h-px bg-blue-100 flex-grow"></div></div><div class="text-center text-xs text-slate-400 font-bold uppercase tracking-widest">$3</div></div>',
+        $content
+    );
+
+    // 3. Question/Topic Numbers (e.g. Q.1 or I.)
+    $content = preg_replace(
+        '/^([Q|I|V|X]+)\.?\s+(.*)/m',
+        '<div class="mt-8 mb-4 flex gap-6 group"><div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-sm font-black text-slate-300 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">$1</div><div class="text-lg lg:text-xl font-bold text-slate-800 leading-snug pt-2 group-hover:text-slate-900 transition-colors">$2</div></div>',
+        $content
+    );
+
+    // 4. Reading Lists (For Syllabus)
+    if ($post_type === 'syllabus') {
+        $content = str_replace(
+            'SUGGESTED READINGS',
+            '<div class="mt-24 pt-16 border-t-2 border-slate-100"><h3 class="text-3xl font-black text-slate-900 mb-10 uppercase tracking-tighter">Recommended Bibliography</h3>',
+            $content
+        );
+        $content = preg_replace(
+            '/^(\d+)\.\s*([^\.\n]+)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*[^\d\n]*)$/m',
+            '<div class="flex items-center gap-4 p-4 mb-2 rounded-2xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100 group"><span class="text-xs font-bold text-slate-300 group-hover:text-blue-500">$1</span><div class="flex-grow font-bold text-slate-700">$2</div><div class="text-sm italic text-slate-400">$3</div></div>',
+            $content
+        );
+    }
+
+    return nl2br($content);
+}
+
+function cssi_apply_academic_formatting($content) {
+    if (get_post_type() === 'syllabus' || get_post_type() === 'past_paper') {
+        return cssi_smart_academic_formatter($content);
+    }
+    return $content;
+}
+add_filter('the_content', 'cssi_apply_academic_formatting', 9);

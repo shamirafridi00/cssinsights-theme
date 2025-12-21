@@ -47,6 +47,47 @@
         </div>
     </section>
 
+    <!-- Featured Knowledge Base (Iteration 7.5) -->
+    <section class="py-24 bg-white">
+        <div class="max-w-[1440px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div class="max-w-2xl">
+                    <span class="text-blue-600 font-black uppercase tracking-[0.3em] text-[10px] mb-4 block">Knowledge Base</span>
+                    <h2 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tighter leading-none">Featured CSS <span class="text-blue-600">Deep Dives.</span></h2>
+                </div>
+                <a href="/lessons" class="text-sm font-bold text-slate-400 hover:text-blue-600 transition-colors uppercase tracking-widest border-b-2 border-slate-100 pb-1">View All Lessons</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <?php
+                $featured_lessons = new WP_Query([
+                    'post_type' => 'lesson',
+                    'posts_per_page' => 4,
+                    'orderby' => 'rand'
+                ]);
+                if ($featured_lessons->have_posts()) : while ($featured_lessons->have_posts()) : $featured_lessons->the_post(); ?>
+                    <div class="group relative">
+                        <div class="mb-4 aspect-video rounded-2xl overflow-hidden bg-slate-100">
+                            <?php if (has_post_thumbnail()) : the_post_thumbnail('medium', ['class' => 'w-full h-full object-cover group-hover:scale-110 transition-transform duration-700']); else : ?>
+                                <div class="w-full h-full flex items-center justify-center text-slate-300">
+                                    <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <h4 class="font-bold text-slate-800 line-clamp-2 group-hover:text-blue-600 transition-colors mb-2"><?php the_title(); ?></h4>
+                        <div class="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                            <?php 
+                            $subject = get_the_terms(get_the_ID(), 'subject');
+                            echo $subject ? $subject[0]->name : 'General';
+                            ?>
+                        </div>
+                        <a href="<?php the_permalink(); ?>" class="absolute inset-0"></a>
+                    </div>
+                <?php endwhile; wp_reset_postdata(); endif; ?>
+            </div>
+        </div>
+    </section>
+
     <!-- Subjects Grid (Iteration 4.2) -->
     <section id="subjects" class="py-24 bg-gray-50">
         <div class="max-w-[1440px] mx-auto px-6">
@@ -100,6 +141,113 @@
             <?php endif; ?>
         </div>
     </section>
-</main>
+    <!-- Dynamic Academic Repository (Iteration 7.5) -->
+    <section class="py-24 bg-white border-y border-slate-100">
+        <div class="max-w-[1440px] mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="px-4 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-xs font-black uppercase tracking-widest mb-6 inline-block">Study Resources</span>
+                    <h2 class="text-4xl lg:text-6xl font-black text-slate-900 tracking-tighter leading-none mb-6">
+                        Past Papers & <span class="text-blue-600">Official Outlines.</span>
+                    </h2>
+                    <p class="text-lg text-slate-500 mb-10 leading-relaxed">
+                        Beyond curated lessons, we provide a structured repository of official FPSC syllabi and solved past papers. Strategize your preparation with real exam data.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="<?php echo home_url('/css-syllabus'); ?>" class="px-8 py-4 bg-slate-900 text-white font-bold rounded-2xl hover:bg-blue-600 transition-all shadow-xl shadow-slate-900/10">Browse Syllabus</a>
+                        <a href="<?php echo home_url('/past-papers'); ?>" class="px-8 py-4 bg-white border border-slate-200 text-slate-900 font-bold rounded-2xl hover:border-blue-500 transition-all">Past Papers Hub</a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 group">
+                    <!-- Feature Cards -->
+                    <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-2xl transition-all duration-500">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mb-6 shadow-sm"><svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></div>
+                        <h3 class="font-bold text-slate-900 mb-2">Smart Formatting</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Copies from PDF automatically transform into pro layouts.</p>
+                    </div>
+                    <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-2xl transition-all duration-500 sm:mt-12">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mb-6 shadow-sm"><svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                        <h3 class="font-bold text-slate-900 mb-2">Yearly Archive</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Papers organized by year and subject for easy drilling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- SEO Content Section: The CSS Guide (Iteration 7.5) -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-[1440px] mx-auto px-6">
+            <div class="bg-white rounded-[3rem] p-12 lg:p-24 shadow-sm border border-slate-200/50">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+                    <div class="lg:col-span-2 prose prose-slate prose-lg max-w-none">
+                        <h2 class="text-3xl lg:text-5xl font-black text-slate-900 tracking-tight mb-8">Ultimate Guide to <span class="text-blue-600">CSS Exam Preparation.</span></h2>
+                        <p>
+                            Preparing for the Central Superior Services (CSS) examination in Pakistan requires more than just academic knowledge; it demands a strategic mindset, consistent discipline, and access to high-quality study materials. At <strong>CSS Insights</strong>, we have built a digital ecosystem designed to streamline this journey for thousands of aspirants.
+                        </p>
+                        <h3>How to Start Your CSS Journey</h3>
+                        <p>
+                            The first step in any successful CSS attempt is understanding the <strong>CSS Syllabus</strong>. The FPSC outlines six compulsory subjects (600 marks) and several optional groups from which you must select another 600 marks. Our platform provides the most comprehensive <strong>CSS exam course cover</strong>, ensuring that you don't miss a single topic.
+                        </p>
+                        <ul>
+                            <li><strong>Analyze Past Papers:</strong> Understand the examiner's psychology by reviewing trends from the last 10 years.</li>
+                            <li><strong>Master the Compulsories:</strong> English Precis and Essay are often the biggest hurdles. We offer dedicated modules for these.</li>
+                            <li><strong>Stay Updated:</strong> Keep track of <strong>CSS exam dates</strong> and screening test (MPT) requirements.</li>
+                        </ul>
+                        <p>
+                            Whether you are focusing on International Relations, Political Science, or Current Affairs, our lessons are curated by experts who understand the nuances of the competitive exam environment.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="sticky top-24 space-y-12">
+                            <!-- FAQ Component -->
+                            <div id="home-faq" v-cloak>
+                                <h3 class="text-xl font-black text-slate-900 mb-8 border-l-4 border-blue-600 pl-4 uppercase tracking-tighter">Frequently Asked Questions</h3>
+                                <div class="space-y-4">
+                                    <div v-for="(item, index) in faqs" :key="index" class="border-b border-slate-100 pb-4">
+                                        <button @click="toggleFaq(index)" class="flex justify-between items-center w-full text-left font-bold text-slate-700 hover:text-blue-600 transition-colors py-2">
+                                            <span>{{ item.q }}</span>
+                                            <svg :class="{'rotate-180': openFaq === index}" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                        </button>
+                                        <div v-show="openFaq === index" class="mt-4 text-sm text-slate-500 leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
+                                            {{ item.a }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-8 rounded-3xl bg-blue-600 text-white shadow-2xl shadow-blue-500/20">
+                                <h4 class="text-lg font-bold mb-4">Ready to Begin?</h4>
+                                <p class="text-blue-100 text-sm mb-6">Join our newsletter to get weekly study plans and exam alerts directly in your inbox.</p>
+                                <a href="#newsletter" class="block w-full py-4 bg-white text-blue-600 rounded-2xl text-center font-bold text-sm">Subscribe Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Homepage FAQ Vue setup -->
+    <script>
+        (function() {
+            const { createApp, ref } = Vue;
+            createApp({
+                setup() {
+                    const openFaq = ref(0);
+                    const faqs = [
+                        { q: "What is the best time to start CSS prep?", a: "Ideally, 8-10 months of consistent study is required. Focus on fundamentals first before moving to elective subjects." },
+                        { q: "Are the syllabus outlines here official?", a: "Yes, all syllabus content is formatted directly from official FPSC documents for 100% accuracy." },
+                        { q: "How often are past papers updated?", a: "We update our repository within 48 hours of any official exam being conducted." }
+                    ];
+                    const toggleFaq = (i) => {
+                        openFaq.value = openFaq.value === i ? null : i;
+                    };
+                    return { openFaq, faqs, toggleFaq };
+                }
+            }).mount('#home-faq');
+        })();
+    </script>
+
+    </main>
 <?php get_footer(); ?>

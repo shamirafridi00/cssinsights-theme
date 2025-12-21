@@ -76,8 +76,10 @@
                     <ul class="flex items-center gap-8 list-none">
                         <li><a href="<?php echo home_url(); ?>" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Home</a></li>
                         <li><a href="<?php echo home_url(); ?>#subjects" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Subjects</a></li>
-                        <li><a href="<?php echo home_url(); ?>/lessons" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Lessons</a></li>
-                        <li><a href="<?php echo home_url(); ?>/about" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">About</a></li>
+                        <li><a href="<?php echo home_url(); ?>/lessons" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Lessons</a></li>
+                        <li><a href="<?php echo home_url(); ?>/css-syllabus" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Syllabus</a></li>
+                        <li><a href="<?php echo home_url(); ?>/past-papers" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Past Papers</a></li>
+                        <li><a href="<?php echo home_url(); ?>/about" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">About</a></li>
                         <li><a href="<?php echo home_url(); ?>/contact" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Contact</a></li>
                     </ul>
                 <?php endif; ?>
@@ -107,6 +109,10 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
+
+                    <a href="#newsletter" class="hidden lg:flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white text-xs font-bold rounded-full hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/20 uppercase tracking-widest">
+                        Join Community
+                    </a>
                 </div>
 
                 <!-- Mobile Menu Toggle -->
@@ -144,6 +150,8 @@
                         <li><a href="<?php echo home_url(); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Home</a></li>
                         <li><a href="<?php echo home_url(); ?>#subjects" class="text-lg font-bold text-slate-900 tracking-tight">Subjects</a></li>
                         <li><a href="<?php echo home_url(); ?>/lessons" class="text-lg font-bold text-slate-900 tracking-tight">Lessons</a></li>
+                        <li><a href="<?php echo home_url(); ?>/css-syllabus" class="text-lg font-bold text-slate-900 tracking-tight">Syllabus</a></li>
+                        <li><a href="<?php echo home_url(); ?>/past-papers" class="text-lg font-bold text-slate-900 tracking-tight">Past Papers</a></li>
                         <li><a href="<?php echo home_url(); ?>/about" class="text-lg font-bold text-slate-900 tracking-tight">About</a></li>
                         <li><a href="<?php echo home_url(); ?>/contact" class="text-lg font-bold text-slate-900 tracking-tight">Contact</a></li>
                     </ul>
