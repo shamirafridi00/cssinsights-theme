@@ -53,7 +53,7 @@ while (have_posts()) : the_post();
 ?>
 
 <!-- VUE APP -->
-<div id="lesson-app" class="bg-gray-50 min-h-screen text-slate-700 antialiased selection:bg-blue-100 selection:text-blue-900">
+<div id="lesson-app" v-cloak class="bg-gray-50 min-h-screen text-slate-700 antialiased selection:bg-blue-100 selection:text-blue-900">
     
     <style>
         /* Lock comment textarea and style it to be premium */
@@ -87,20 +87,20 @@ while (have_posts()) : the_post();
     </style>
     
     <!-- HEADER -->
-    <header class="bg-white border-b border-gray-200">
-        <div class="max-w-[1440px] mx-auto px-6 py-4 lg:py-6">
+    <header class="bg-white border-b border-gray-200 relative z-20">
+        <div class="max-w-[1440px] mx-auto px-6 py-8 lg:py-12">
             <div class="max-w-4xl">
                 <!-- Breadcrumbs -->
                 <?php cssi_breadcrumbs(); ?>
 
                 <!-- Title -->
-                <h1 class="text-3xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+                <h1 class="text-4xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-8">
                     <?php the_title(); ?>
                 </h1>
 
                 <!-- Featured Image (Iteration 5.5) -->
                 <?php if (has_post_thumbnail()) : ?>
-                    <div class="mb-8 rounded-2xl overflow-hidden shadow-xl shadow-blue-500/5 border border-slate-100 max-h-[300px]">
+                    <div class="mb-10 rounded-3xl overflow-hidden shadow-2xl shadow-blue-500/10 border border-slate-100 max-h-[450px]">
                         <?php the_post_thumbnail('lesson-hero', ['class' => 'w-full h-full object-cover']); ?>
                     </div>
                 <?php endif; ?>
@@ -121,13 +121,13 @@ while (have_posts()) : the_post();
 
     <!-- CONTENT GRID -->
     <!-- Changed Grid to 2-8-2 for wider content (lg:col-span-8) -->
-    <div class="max-w-[1600px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+    <div class="max-w-[1600px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative z-10">
         
         <!-- LEFT: SYLLABUS -->
         <!-- Mobile: Order 1. Desktop: Order 1. Col-span 2 -->
         <aside class="lg:col-span-2 order-1">
              <!-- Increased Top Offset for Sticky -->
-             <div class="lg:sticky lg:top-32 transition-all duration-300">
+             <div class="lg:sticky lg:top-24 transition-all duration-300 z-10">
                 
                 <!-- Toggle Header (Optimized for Mobile) -->
                 <div class="mb-4 flex justify-between items-center cursor-pointer lg:cursor-default group p-3 -mx-3 rounded-xl transition-all"
@@ -175,7 +175,7 @@ while (have_posts()) : the_post();
         <!-- RIGHT: TOC -->
         <!-- Mobile: Order 2. Desktop: Order 3. Col-span 2 -->
         <aside class="lg:col-span-2 order-2 lg:order-3">
-            <div class="lg:sticky lg:top-32 transition-all duration-300">
+            <div class="lg:sticky lg:top-24 transition-all duration-300 z-10">
                  
                  <!-- Toggle Header (Optimized for Mobile) -->
                  <div class="mb-4 flex justify-between items-center cursor-pointer lg:cursor-default group p-3 -mx-3 rounded-xl transition-all"

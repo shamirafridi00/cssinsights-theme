@@ -11,6 +11,7 @@
         }
         body { font-family: var(--font-primary); background: #f8fafc; margin: 0; opacity: 0; transition: opacity 0.3s ease; }
         body.loaded { opacity: 1; }
+        [v-cloak] { display: none; }
         header { background: rgba(255,255,255,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #f1f5f9; position: sticky; top: 0; z-index: 50; }
         .hero-section { background: linear-gradient(135deg,#1e293b 0%,#334155 100%); min-height: 400px; position: relative; overflow: hidden; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -42,7 +43,7 @@
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
-<div id="nav-app">
+<div id="nav-app" v-cloak>
     <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
         <nav class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between">
             <!-- Logo -->
