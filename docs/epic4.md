@@ -76,7 +76,7 @@ Goal: Implement clean, consistent navigation across the entire site.
 
 ***
 
-## Iteration 4.6 – Global Footer
+## Iteration 4.6 – Global Footer [x]
 
 Goal: Add a consistent footer with useful links and site information.
 
