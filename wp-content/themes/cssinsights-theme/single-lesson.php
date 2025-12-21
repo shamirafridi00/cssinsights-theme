@@ -22,72 +22,75 @@
             <span style="color: #333;">Lesson</span>
         </div>
 
-        <h1 class="entry-title" style="font-size: 2.5rem; margin: 0;"><?php the_title(); ?></h1>
+        <h1 class="entry-title"><?php the_title(); ?></h1>
         
-        <!-- Iteration 3.5: Lesson Meta -->
-        <div class="meta" style="color: #666; margin-top: 0.5rem; font-size: 0.95em;">
-            <span>Chapter <?php echo esc_html($chapter); ?></span>
+        <!-- Iteration 3.9: Hero Polish (Badges) -->
+        <div class="meta-badges">
+            <span class="badge badge-chapter">Chapter <?php echo esc_html($chapter); ?></span>
             <?php if ($time) : ?>
-                &middot; <span><?php echo esc_html($time); ?> min read</span>
+                <span class="badge badge-time"><?php echo esc_html($time); ?> min read</span>
             <?php endif; ?>
-            &middot; <span>Updated <?php the_modified_date('M d, Y'); ?></span>
+            <span class="badge badge-date">Updated <?php the_modified_date('M d, Y'); ?></span>
         </div>
     </header>
 
     <div class="lesson-layout">
+    <div class="lesson-layout">
         <!-- Left Sidebar: Syllabus -->
         <aside class="lesson-sidebar left-sidebar">
-            <h3 style="margin-bottom: 1rem;">
-                <?php echo isset($subject_term) ? esc_html($subject_term->name) : 'Syllabus'; ?>
-            </h3>
-            <?php 
-            if (isset($subject_term)) {
-                // Query lessons in this subject, ordered by chapter_number
-                $args = [
-                    'post_type' => 'lesson',
-                    'posts_per_page' => -1,
-                    'tax_query' => [
-                        [
-                            'taxonomy' => 'subject',
-                            'field' => 'term_id',
-                            'terms' => $subject_term->term_id,
-                        ]
-                    ],
-                    'meta_key' => 'chapter_number',
-                    'orderby' => 'meta_value_num',
-                    'order' => 'ASC',
-                ];
-                $syllabus_query = new WP_Query($args);
+            <details open class="sidebar-details">
+                <summary class="sidebar-summary">Course Syllabus</summary>
+                <div class="sidebar-inner">
+                    <h3 style="margin-bottom: 1rem; display: none;"> <!-- Hidden on mobile via CSS, shown on desktop if needed or just rely on summary -->
+                        <?php echo isset($subject_term) ? esc_html($subject_term->name) : 'Syllabus'; ?>
+                    </h3>
+                    <?php 
+                    if (isset($subject_term)) {
+                        // Query lessons in this subject, ordered by chapter_number
+                        $args = [
+                            'post_type' => 'lesson',
+                            'posts_per_page' => -1,
+                            'tax_query' => [
+                                [
+                                    'taxonomy' => 'subject',
+                                    'field' => 'term_id',
+                                    'terms' => $subject_term->term_id,
+                                ]
+                            ],
+                            'meta_key' => 'chapter_number',
+                            'orderby' => 'meta_value_num',
+                            'order' => 'ASC',
+                        ];
+                        $syllabus_query = new WP_Query($args);
 
-                if ($syllabus_query->have_posts()) {
-                    $current_lesson_id = get_queried_object_id();
-                    echo '<ul style="list-style: none; padding: 0; margin: 0;">';
-                    while ($syllabus_query->have_posts()) {
-                        $syllabus_query->the_post();
-                        $is_active = (get_the_ID() === $current_lesson_id);
-                        $s_chapter = get_post_meta(get_the_ID(), 'chapter_number', true);
-                        
-                        $style = 'display: block; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: #555;';
-                        if ($is_active) {
-                            $style .= ' font-weight: bold; color: #2980b9;';
+                        if ($syllabus_query->have_posts()) {
+                            $current_lesson_id = get_queried_object_id();
+                            echo '<ul class="syllabus-list">';
+                            while ($syllabus_query->have_posts()) {
+                                $syllabus_query->the_post();
+                                $is_active = (get_the_ID() === $current_lesson_id);
+                                $s_chapter = get_post_meta(get_the_ID(), 'chapter_number', true);
+                                
+                                $class = $is_active ? 'active-lesson' : '';
+                                
+                                echo '<li>';
+                                echo '<a href="' . get_permalink() . '" class="' . $class . '">';
+                                echo '<span class="chapter-num">' . esc_html($s_chapter) . '.</span>';
+                                echo get_the_title();
+                                echo '</a>';
+                                echo '</li>';
+                            }
+                            echo '</ul>';
+                            wp_reset_postdata();
+                        } else {
+                            echo '<p>No lessons found.</p>';
                         }
-                        
-                        echo '<li>';
-                        echo '<a href="' . get_permalink() . '" style="' . $style . '">';
-                        echo '<span style="opacity: 0.6; margin-right: 5px;">' . esc_html($s_chapter) . '.</span>';
-                        echo get_the_title();
-                        echo '</a>';
-                        echo '</li>';
+                    } else {
+                        echo '<p>Assign a subject to see the syllabus.</p>';
                     }
-                    echo '</ul>';
-                    wp_reset_postdata();
-                } else {
-                    echo '<p>No lessons found.</p>';
-                }
-            } else {
-                echo '<p>Assign a subject to see the syllabus.</p>';
-            }
-            ?>
+                    ?>
+                </div>
+            </details>
         </aside>
 
         <!-- Center Column: Content + Comments -->
@@ -141,21 +144,27 @@
 
         <!-- Right Sidebar: TOC -->
         <aside class="lesson-sidebar right-sidebar">
-            <h3>In this article</h3>
-            <?php if (!empty($toc_items)) : ?>
-                <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9em;">
-                    <?php foreach ($toc_items as $item) : ?>
-                        <li style="margin-bottom: 0.5rem; padding-left: <?php echo ($item['level'] == 3) ? '1rem' : '0'; ?>;">
-                            <a href="#<?php echo esc_attr($item['slug']); ?>" style="text-decoration: none; color: #555; display: block; border-left: 2px solid transparent; padding-left: 8px;">
-                                <?php echo esc_html($item['text']); ?>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php else : ?>
-                <p><em>No sections found.</em></p>
-            <?php endif; ?>
+            <details open class="sidebar-details">
+                <summary class="sidebar-summary">In this Article</summary>
+                <div class="sidebar-inner">
+                    <h3 class="desktop-toc-title">In this article</h3>
+                    <?php if (!empty($toc_items)) : ?>
+                        <ul class="toc-list">
+                            <?php foreach ($toc_items as $item) : ?>
+                                <li class="toc-item toc-level-<?php echo $item['level']; ?>">
+                                    <a href="#<?php echo esc_attr($item['slug']); ?>">
+                                        <?php echo esc_html($item['text']); ?>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php else : ?>
+                        <p><em>No sections found.</em></p>
+                    <?php endif; ?>
+                </div>
+            </details>
         </aside>
+    </div>
     </div>
         </article>
     <?php endwhile; ?>

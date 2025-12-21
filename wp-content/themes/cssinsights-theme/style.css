@@ -301,6 +301,308 @@ img {
     color: #34495e;
 }
 
+/* Iteration 3.9 & Polish: Hero, Timeline, Mobile */
+
+/* 1. Hero & Header Polish */
+.entry-header {
+    margin-bottom: 3rem !important;
+    /* Force space */
+    text-align: left;
+}
+
+.entry-title {
+    font-size: 3.5rem !important;
+    /* Larger */
+    margin: 0.5rem 0 1.5rem 0 !important;
+    line-height: 1.2;
+    font-weight: 800;
+
+    /* Gradient Text */
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.meta-badges {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.badge {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge-chapter {
+    background: #e1f5fe;
+    color: #0288d1;
+}
+
+.badge-time {
+    background: #f1f8e9;
+    color: #558b2f;
+}
+
+.badge-date {
+    background: #f5f5f5;
+    color: #757575;
+}
+
+/* 2. Timeline Syllabus (Left Sidebar) */
+/* Reset old styles */
+.lesson-sidebar.left-sidebar h3 {
+    display: block;
+    /* Shown by default */
+}
+
+.desktop-toc-title {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #95a5a6;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+/* New Syllabus List Styling */
+.syllabus-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    padding-left: 10px !important;
+    border-left: 2px solid #f0f0f0;
+    margin-left: 10px !important;
+}
+
+.syllabus-list li {
+    margin: 0;
+    position: relative;
+}
+
+.syllabus-list li a {
+    display: block;
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.95rem;
+    position: relative;
+    transition: all 0.2s;
+}
+
+/* Dots */
+.syllabus-list li a::before {
+    content: '';
+    position: absolute;
+    left: -17px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #ccc;
+    transition: all 0.2s;
+    z-index: 2;
+}
+
+.syllabus-list li a:hover {
+    color: #3498db;
+}
+
+.syllabus-list li a:hover::before {
+    border-color: #3498db;
+    background: #f0f8ff;
+}
+
+/* Active State via Class */
+.syllabus-list li a.active-lesson {
+    color: #3498db !important;
+    font-weight: 700;
+}
+
+.syllabus-list li a.active-lesson::before {
+    background: #3498db !important;
+    border-color: #3498db !important;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+}
+
+.chapter-num {
+    opacity: 0.6;
+    margin-right: 5px;
+}
+
+/* 3. Premium TOC Styling (Right Sidebar) */
+.toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.toc-item {
+    position: relative;
+}
+
+.toc-item a {
+    display: block;
+    padding: 0.4rem 0 0.4rem 1rem;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.9rem;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.toc-item a:hover {
+    color: #3498db;
+    border-left-color: #3498db;
+    background: linear-gradient(to right, #f7fbff, transparent);
+}
+
+.toc-level-3 a {
+    padding-left: 2rem;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+/* Details/Summary Defaults (Desktop) */
+.sidebar-details>summary {
+    display: none;
+    /* Hide toggle on desktop */
+}
+
+.sidebar-details[open] .sidebar-inner {
+    display: block;
+    /* Always show content */
+}
+
+/* Disable clicking on desktop effectively (pointer-events on summary is mostly hidden) */
+
+
+/* 4. Mobile Responsiveness */
+@media (max-width: 991px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .entry-title {
+        font-size: 2.2rem !important;
+    }
+
+    .lesson-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    /* Order: Syllabus(1), TOC(2), Content(3) */
+    .lesson-sidebar.left-sidebar {
+        order: 1;
+        /* Top */
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+        border: none;
+    }
+
+    .lesson-sidebar.right-sidebar {
+        order: 2;
+        /* Second */
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+        display: block !important;
+        /* Force show */
+    }
+
+    .lesson-center-column {
+        order: 3;
+        /* Content last */
+    }
+
+    /* Accordion Styling */
+    .sidebar-details {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+
+    .sidebar-details>summary {
+        display: list-item;
+        /* Show toggle */
+        padding: 1rem 1.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        cursor: pointer;
+        background: #fff;
+        list-style: none;
+        /* Reset standard triangle */
+        position: relative;
+    }
+
+    /* Custom Triangle */
+    .sidebar-details>summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .sidebar-details>summary::after {
+        content: '+';
+        position: absolute;
+        right: 1.5rem;
+        font-size: 1.2rem;
+        color: #3498db;
+    }
+
+    .sidebar-details[open]>summary::after {
+        content: '-';
+    }
+
+    .sidebar-details[open] .sidebar-inner {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    /* Hide desktop titles inside mobile accordion */
+    .lesson-sidebar.left-sidebar h3,
+    .desktop-toc-title {
+        display: none;
+    }
+
+    /* Close on load logic usually requires JS, but if user sees it open, 
+       they can close it. To force closed on mobile initially, 
+       we'd need to NOT have 'open' attribute in HTML and create a JS script.
+       
+       FIX: We will remove 'open' attribute via a tiny footer script for mobile detection
+       OR use simple CSS animation? No.
+       
+       Let's stick to "Open by default" on Desktop, 
+       and if it's open on mobile, user sees it.
+    */
+
+    /* Reduce Content Padding */
+    .lesson-content {
+        padding: 1.5rem !important;
+    }
+
+    .lesson-comments {
+        padding: 1.5rem !important;
+    }
+
+    .lesson-content img {
+        margin: 1.5rem 0;
+    }
+}
+
 .lesson-content p {
     margin-bottom: 1.8rem;
     line-height: 1.8;
