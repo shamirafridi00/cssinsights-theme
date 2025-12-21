@@ -2,7 +2,7 @@ Below are detailed **iterations for Epic 3: Lesson Page UX and Markdown Renderin
 
 ***
 
-## Iteration 3.1 – Basic Lesson Template with Parsedown
+## Iteration 3.1 – Basic Lesson Template with Parsedown [x]
 
 Goal: Have a working `single-lesson.php` that loads the header/footer and converts Markdown to HTML in the main content area.
 
@@ -15,7 +15,7 @@ Goal: Have a working `single-lesson.php` that loads the header/footer and conver
 
 ***
 
-## Iteration 3.2 – Robust Image Handling in Markdown
+## Iteration 3.2 – Robust Image Handling in Markdown [x]
 
 Goal: Ensure images inside Markdown render correctly and responsively without requiring manual HTML.
 
@@ -29,7 +29,7 @@ Goal: Ensure images inside Markdown render correctly and responsively without re
 
 ***
 
-## Iteration 3.3 – Lesson Layout Skeleton (Main + Sidebars)
+## Iteration 3.3 – Lesson Layout Skeleton (Main + Sidebars) [x]
 
 Goal: Introduce a three-column layout: left syllabus sidebar, main lesson content, right “In this article” TOC sidebar.
 
@@ -44,7 +44,7 @@ Goal: Introduce a three-column layout: left syllabus sidebar, main lesson conten
 
 ***
 
-## Iteration 3.4 – Syllabus Sidebar: Lessons in Current Subject
+## Iteration 3.4 – Syllabus Sidebar: Lessons in Current Subject [x]
 
 Goal: Show a syllabus-style list of lessons in the same subject on the left sidebar.
 
@@ -60,7 +60,7 @@ Goal: Show a syllabus-style list of lessons in the same subject on the left side
 
 ***
 
-## Iteration 3.5 – Breadcrumbs and Lesson Meta
+## Iteration 3.5 – Breadcrumbs and Lesson Meta [x]
 
 Goal: Add context at the top of each lesson so readers know where they are within the course.
 
@@ -74,7 +74,7 @@ Goal: Add context at the top of each lesson so readers know where they are withi
 
 ***
 
-## Iteration 3.6 – Table of Contents (TOC) from Headings
+## Iteration 3.6 – Table of Contents (TOC) from Headings [x]
 
 Goal: Generate a dynamic “In this article” TOC in the right sidebar using `<h2>` and `<h3>` headings from the rendered content.
 
@@ -89,7 +89,7 @@ Goal: Generate a dynamic “In this article” TOC in the right sidebar using `<
 
 ***
 
-## Iteration 3.7 – Lesson Content Typography and Spacing
+## Iteration 3.7 – Lesson Content Typography and Spacing [x]
 
 Goal: Make lessons pleasant and easy to read for long study sessions.
 
@@ -103,7 +103,7 @@ Goal: Make lessons pleasant and easy to read for long study sessions.
 
 ***
 
-## Iteration 3.8 – Comments Section Integration
+## Iteration 3.8 – Comments Section Integration [x]
 
 Goal: Integrate and style the comments area under each lesson to support discussion and questions.
 
@@ -119,7 +119,7 @@ Goal: Integrate and style the comments area under each lesson to support discuss
 
 ***
 
-## Iteration 3.9 – Responsive Behavior and Edge Cases
+## Iteration 3.9 – Responsive Behavior and Edge Cases [x]
 
 Goal: Ensure the lesson layout works on phones, tablets, and low-resolution screens, and handles content irregularities.
 
@@ -134,7 +134,7 @@ Goal: Ensure the lesson layout works on phones, tablets, and low-resolution scre
 
 ***
 
-## Iteration 3.10 – Document Lesson UX and Data Flow
+## Iteration 3.10 – Document Lesson UX and Data Flow [x]
 
 Goal: Capture the entire lesson rendering pipeline so it is easy to maintain or extend.
 

@@ -2,7 +2,7 @@ Below are detailed **iterations for Epic 4: Homepage, Navigation, and Archives**
 
 ***
 
-## Iteration 4.1 – Homepage Hero Section
+## Iteration 4.1 – Homepage Hero Section [x]
 
 Goal: Create a professional hero section on the homepage that clearly communicates the site's purpose for CSS exam preparation.
 
