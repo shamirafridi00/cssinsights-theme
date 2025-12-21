@@ -1,7 +1,6 @@
 <?php
 
 // Register lesson CPT
-// Register lesson CPT
 function cssi_register_lesson_cpt() {
     $labels = [
         'name'               => 'Lessons',
@@ -24,7 +23,7 @@ function cssi_register_lesson_cpt() {
         'has_archive'         => true,
         'menu_position'       => 5,
         'menu_icon'           => 'dashicons-welcome-learn-more',
-        'show_in_rest'        => true, // Enables Gutenberg, though we might rely on ACF/Markdown
+        'show_in_rest'        => true, // Back to default (Gutenberg enabled for now to ensure stability)
         'supports'            => ['title', 'editor', 'comments', 'revisions', 'author'],
         'rewrite'             => ['slug' => 'lessons'],
         'capability_type'     => 'post',
@@ -71,4 +70,3 @@ add_action('wp_enqueue_scripts', 'cssi_enqueue_assets');
 
 // Include Parsedown
 require_once get_template_directory() . '/Parsedown.php';
-
