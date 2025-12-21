@@ -16,7 +16,7 @@ Goal: Create a professional hero section on the homepage that clearly communicat
 
 ***
 
-## Iteration 4.2 – Subjects Grid on Homepage
+## Iteration 4.2 – Subjects Grid on Homepage [x]
 
 Goal: Display all CSS subjects as clickable cards below the hero, making it easy to discover content.
 
