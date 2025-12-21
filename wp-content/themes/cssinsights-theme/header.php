@@ -3,30 +3,42 @@
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Tailwind CSS with Typography Plugin -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <!-- Critical CSS (Above-the-fold) -->
+    <style>
+        :root {
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --brand-blue: #0ea5e9;
+        }
+        body { font-family: var(--font-primary); background: #f8fafc; margin: 0; opacity: 0; transition: opacity 0.3s ease; }
+        body.loaded { opacity: 1; }
+        header { background: rgba(255,255,255,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #f1f5f9; position: sticky; top: 0; z-index: 50; }
+        .hero-section { background: linear-gradient(135deg,#1e293b 0%,#334155 100%); min-height: 400px; position: relative; overflow: hidden; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-hero { animation: fadeIn 0.8s ease-out forwards; }
+    </style>
+
+    <!-- Async Font Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (Deferred for performance) -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography" defer></script>
     <script>
+        window.addEventListener('load', () => { document.body.classList.add('loaded'); });
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            900: '#0c4a6e',
-                        }
+                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 900: '#0c4a6e', }
                     },
-                    maxWidth: {
-                        '8xl': '88rem',
-                    }
+                    maxWidth: { '8xl': '88rem', }
                 }
             }
         }
     </script>
-    <!-- Vue.js 3 -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Vue.js 3 (Async) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

@@ -134,9 +134,18 @@ function cssi_save_lesson_details($post_id) {
 add_action('save_post', 'cssi_save_lesson_details');
 
 
+// Defer Non-Critical CSS (Iteration 5.4)
+function cssi_defer_stylesheets($tag, $handle, $src) {
+    if ('cssi-style' === $handle) {
+        return '<link rel="stylesheet" id="' . $handle . '-css" href="' . $src . '" media="print" onload="this.media=\'all\'; this.onload=null;">';
+    }
+    return $tag;
+}
+add_filter('style_loader_tag', 'cssi_defer_stylesheets', 10, 3);
+
 // Enqueue CSS
 function cssi_enqueue_assets() {
-    wp_enqueue_style('cssi-style', get_stylesheet_uri(), [], '0.1');
+    wp_enqueue_style('cssi-style', get_stylesheet_uri(), [], '0.1.1');
 }
 add_action('wp_enqueue_scripts', 'cssi_enqueue_assets');
 

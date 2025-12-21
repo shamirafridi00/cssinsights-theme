@@ -10,7 +10,7 @@
         </div>
 
         <div class="max-w-[1440px] mx-auto px-6 relative z-10 text-center">
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-4xl mx-auto animate-hero">
                 <h1 class="text-4xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight mb-6 drop-shadow-sm">
                     Master CSS Exam Preparation
                 </h1>

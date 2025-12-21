@@ -43,7 +43,7 @@ Goal: Create a typography scale and spacing system tuned for long-form academic 
 
 ***
 
-## Iteration 5.4 – Performance: Critical CSS and Asset Optimization
+## Iteration 5.4 – Performance: Critical CSS and Asset Optimization [x]
 
 Goal: Achieve fast initial paint and minimal blocking resources.
 
