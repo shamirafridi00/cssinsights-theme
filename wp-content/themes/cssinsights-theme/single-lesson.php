@@ -95,35 +95,40 @@ while (have_posts()) : the_post();
         <!-- LEFT: SYLLABUS -->
         <!-- Mobile: Order 1. Desktop: Order 1. Col-span 2 -->
         <aside class="lg:col-span-2 order-1">
-             <div class="lg:sticky lg:top-8">
-                <!-- Toggle (Visible on Mobile AND Desktop if we want collapsible? User said 'error to collapse'. Let's keep it mobile-only for now unless explicitly requested for desktop-focus mode, but I will make the CH text bigger first) -->
-                <div class="lg:hidden mb-4 bg-white border border-gray-200 rounded-lg p-4 flex justify-between items-center cursor-pointer shadow-sm"
-                     @click="mobileSyllabusOpen = !mobileSyllabusOpen">
-                    <span class="font-bold text-slate-700">Course Syllabus</span>
-                    <svg class="w-5 h-5 text-slate-400 transform transition-transform" :class="mobileSyllabusOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+             <!-- Increased Top Offset for Sticky -->
+             <div class="lg:sticky lg:top-32 transition-all duration-300">
+                
+                <!-- Toggle Header (Unified for Mobile & Desktop) -->
+                <!-- Mobile: Card style. Desktop: Clean text style with icon -->
+                <div class="mb-4 flex justify-between items-center cursor-pointer group"
+                     @click="syllabusOpen = !syllabusOpen">
+                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-slate-600 transition-colors">
+                        Course Syllabus
+                     </h3>
+                     <!-- Icon (Always visible now, rotates) -->
+                     <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-300" 
+                          :class="syllabusOpen ? 'rotate-180' : ''" 
+                          fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                     </svg>
                 </div>
 
-                <!-- Syllabus Content -->
-                <div :class="{'hidden': !mobileSyllabusOpen, 'block': true}" class="lg:block transition-all duration-300">
-                     <h3 class="hidden lg:block text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 pl-3">Syllabus</h3>
-                     
-                     <nav class="relative">
-                         <div class="absolute left-[11px] top-0 bottom-0 w-px bg-gray-200"></div>
+                <!-- Syllabus Content (Animated Height) -->
+                <div class="overflow-hidden transition-all duration-300 origin-top"
+                     :class="syllabusOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0'">
+                     <nav class="relative border-l border-gray-100 ml-1.5 pl-3 py-1">
                          <ul class="space-y-1">
                              <li v-for="(lesson, idx) in syllabus" :key="idx" class="relative">
                                  <a :href="lesson.permalink" 
-                                    class="group flex items-start py-2.5 pl-8 pr-3 text-sm leading-snug rounded-md transition-all duration-200"
-                                    :class="lesson.isActive ? 'bg-blue-50/50 text-blue-700 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-gray-100/50'">
+                                    class="group flex items-start py-2 px-2 -ml-2 text-sm leading-snug rounded-md transition-all duration-200"
+                                    :class="lesson.isActive ? 'text-blue-700 font-semibold bg-blue-50/50' : 'text-slate-600 hover:text-slate-900 hover:bg-gray-50'">
                                     
-                                    <div class="absolute left-[8px] top-[18px] -translate-y-1/2 w-[7px] h-[7px] rounded-full ring-4 ring-white transition-all duration-300 z-10"
-                                         :class="lesson.isActive ? 'bg-blue-600 scale-110' : 'bg-gray-300 group-hover:bg-gray-400'">
+                                    <div class="absolute left-[-17px] top-[14px] -translate-y-1/2 w-[7px] h-[7px] rounded-full ring-4 ring-white transition-all duration-300 z-10"
+                                         :class="lesson.isActive ? 'bg-blue-600 scale-110' : 'bg-gray-200 group-hover:bg-gray-300'">
                                     </div>
                                     
-                                    <span>
-                                        <!-- Increased size: text-xs instead of text-[10px] -->
-                                        <span class="block text-xs text-slate-400 font-mono mb-0.5 group-hover:text-slate-500">
-                                            CH {{ String(lesson.chapter).padStart(2, '0') }}
-                                        </span>
+                                    <span class="flex flex-col">
+                                        <span class="text-[10px] text-slate-400 font-mono mb-0.5 group-hover:text-slate-500">CH {{ String(lesson.chapter).padStart(2, '0') }}</span>
                                         {{ lesson.title }}
                                     </span>
                                  </a>
@@ -134,27 +139,34 @@ while (have_posts()) : the_post();
              </div>
         </aside>
 
-        <!-- RIGHT: TOC (Moved in HTML to support Mobile Order 2) -->
+        <!-- RIGHT: TOC -->
         <!-- Mobile: Order 2. Desktop: Order 3. Col-span 2 -->
         <aside class="lg:col-span-2 order-2 lg:order-3">
-            <div class="lg:sticky lg:top-8">
-                 <!-- Mobile Toggle TOC -->
-                 <div class="lg:hidden mb-6 bg-white border border-gray-200 rounded-lg p-4 flex justify-between items-center cursor-pointer shadow-sm"
-                      @click="mobileTocOpen = !mobileTocOpen">
-                     <span class="font-bold text-slate-700">On This Page</span>
-                     <svg class="w-5 h-5 text-slate-400 transform transition-transform" :class="mobileTocOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            <!-- Increased Top Offset for Sticky -->
+            <div class="lg:sticky lg:top-32 transition-all duration-300">
+                 
+                 <!-- Toggle Header -->
+                 <div class="mb-4 flex justify-between items-center cursor-pointer group"
+                      @click="tocOpen = !tocOpen">
+                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-slate-600 transition-colors">
+                        On This Page
+                     </h3>
+                     <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-300" 
+                          :class="tocOpen ? 'rotate-180' : ''" 
+                          fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                     </svg>
                  </div>
 
                  <!-- TOC Content -->
                  <div v-if="toc.length > 0" 
-                      :class="{'hidden': !mobileTocOpen, 'block': true}" 
-                      class="lg:block transition-all duration-300">
-                    <h3 class="hidden lg:block text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 pl-3">On This Page</h3>
-                    <ul class="border-l border-gray-200 ml-1 space-y-0.5">
+                      class="overflow-hidden transition-all duration-300 origin-top"
+                      :class="tocOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0'">
+                    <ul class="border-l border-gray-200 ml-1.5 pl-3 space-y-2 py-1">
                         <li v-for="(item, i) in toc" :key="i">
                             <a :href="'#' + item.slug" 
-                               class="block py-1.5 pl-4 text-sm text-slate-500 hover:text-blue-600 hover:border-l-2 hover:border-blue-600 -ml-[1px] transition-all duration-200"
-                               :class="{'pl-8': item.level === 3}">
+                               class="block text-sm text-slate-500 hover:text-blue-600 transition-colors duration-200"
+                               :class="{'pl-3': item.level === 3}">
                                 {{ item.text }}
                             </a>
                         </li>
@@ -164,7 +176,7 @@ while (have_posts()) : the_post();
         </aside>
 
         <!-- CENTER: ARTICLE -->
-        <!-- Mobile: Order 3. Desktop: Order 2. Col-span 8 (Wider) -->
+        <!-- Mobile: Order 3. Desktop: Order 2. Col-span 8 -->
         <main class="lg:col-span-8 order-3 lg:order-2 min-w-0">
             <article class="prose prose-slate prose-xl max-w-none 
                             prose-headings:font-bold prose-headings:text-slate-900 prose-headings:tracking-tight
@@ -198,15 +210,23 @@ while (have_posts()) : the_post();
         setup() {
             const syllabus = <?php echo json_encode($syllabus_data); ?>;
             const toc = <?php echo json_encode($toc_data); ?>;
-            const mobileSyllabusOpen = ref(false); 
-            const mobileTocOpen = ref(false); // New Toggle for TOC
+            // Default Open on Desktop, User can toggle. On Mobile, maybe default 'false'?
+            // Logic: width < 1024 ? false : true.
+            // For now, simplify: Default TRUE (as per 'just stick' comment implies usually seeing them).
+            const syllabusOpen = ref(true); 
+            const tocOpen = ref(true);
             const mounted = ref(false);
 
             onMounted(() => {
                 setTimeout(() => { mounted.value = true; }, 50);
+                // Optional: Auto-close on mobile
+                if (window.innerWidth < 1024) {
+                    syllabusOpen.value = false;
+                    tocOpen.value = false;
+                }
             });
 
-            return { syllabus, toc, mobileSyllabusOpen, mobileTocOpen, mounted }
+            return { syllabus, toc, syllabusOpen, tocOpen, mounted }
         }
     }).mount('#lesson-app');
 </script>
