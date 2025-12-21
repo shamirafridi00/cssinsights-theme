@@ -77,6 +77,8 @@
                         <li><a href="<?php echo home_url(); ?>" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Home</a></li>
                         <li><a href="<?php echo home_url(); ?>#subjects" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Subjects</a></li>
                         <li><a href="<?php echo home_url(); ?>/lessons" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Lessons</a></li>
+                        <li><a href="<?php echo home_url(); ?>/about" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">About</a></li>
+                        <li><a href="<?php echo home_url(); ?>/contact" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Contact</a></li>
                     </ul>
                 <?php endif; ?>
             </div>
@@ -142,6 +144,8 @@
                         <li><a href="<?php echo home_url(); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Home</a></li>
                         <li><a href="<?php echo home_url(); ?>#subjects" class="text-lg font-bold text-slate-900 tracking-tight">Subjects</a></li>
                         <li><a href="<?php echo home_url(); ?>/lessons" class="text-lg font-bold text-slate-900 tracking-tight">Lessons</a></li>
+                        <li><a href="<?php echo home_url(); ?>/about" class="text-lg font-bold text-slate-900 tracking-tight">About</a></li>
+                        <li><a href="<?php echo home_url(); ?>/contact" class="text-lg font-bold text-slate-900 tracking-tight">Contact</a></li>
                     </ul>
                 <?php endif; ?>
             </div>
