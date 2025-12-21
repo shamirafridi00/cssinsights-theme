@@ -30,27 +30,118 @@
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
-<header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
-    <nav class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-            <a href="<?php echo home_url(); ?>" class="text-2xl font-black text-slate-900 tracking-tighter hover:text-blue-600 transition-colors">
-                CSS<span class="text-blue-600">Insights</span>
-            </a>
-        </div>
-        
-        <div class="hidden md:flex items-center gap-8">
-            <a href="<?php echo home_url(); ?>" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Home</a>
-            <a href="#subjects" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Subjects</a>
-            <a href="/lessons" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Lessons</a>
-        </div>
+<div id="nav-app">
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
+        <nav class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <a href="<?php echo home_url(); ?>" class="text-2xl font-black text-slate-900 tracking-tighter hover:text-blue-600 transition-colors">
+                    CSS<span class="text-blue-600">Insights</span>
+                </a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <?php
+                wp_nav_menu([
+                    'theme_location' => 'primary-menu',
+                    'container'      => false,
+                    'menu_class'     => 'flex items-center gap-8',
+                    'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
+                    'fallback_cb'    => '__return_false',
+                ]);
+                ?>
+                <!-- Fallback if menu not set -->
+                <?php if (!has_nav_menu('primary-menu')) : ?>
+                    <ul class="flex items-center gap-8 list-none">
+                        <li><a href="<?php echo home_url(); ?>" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Home</a></li>
+                        <li><a href="<?php echo home_url(); ?>#subjects" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Subjects</a></li>
+                        <li><a href="<?php echo home_url(); ?>/lessons" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Lessons</a></li>
+                    </ul>
+                <?php endif; ?>
+            </div>
 
-        <div class="flex items-center gap-4">
-            <a href="#" class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-            </a>
-            <button class="md:hidden p-2 text-slate-400">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-            </button>
+            <!-- Header Actions & Minimalist Search -->
+            <div class="flex items-center gap-4 relative">
+                <!-- Inline Expandable Search -->
+                <div class="flex items-center">
+                    <div :class="searchOpen ? 'w-64 lg:w-96 opacity-100 mr-2' : 'w-0 opacity-0 overflow-hidden'" 
+                         class="transition-all duration-300 ease-in-out relative">
+                        <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+                            <input type="search" ref="searchInput" name="s" 
+                                   placeholder="Search lessons..." 
+                                   class="w-full bg-slate-100 border-none rounded-full py-2 pl-4 pr-10 text-sm focus:ring-2 focus:ring-blue-500/20 transition-all"
+                                   value="<?php echo get_search_query(); ?>">
+                            <input type="hidden" name="post_type" value="lesson">
+                        </form>
+                    </div>
+                    <button @click="toggleSearch" 
+                            class="p-2 text-slate-500 hover:text-slate-900 transition-colors rounded-full hover:bg-slate-100" 
+                            aria-label="Toggle Search">
+                        <svg v-if="!searchOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <svg v-else class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen" 
+                        class="md:hidden p-2 text-slate-500 hover:text-slate-900 transition-colors rounded-full hover:bg-slate-100" 
+                        aria-label="Menu">
+                    <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                    <svg v-else class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div v-show="mobileMenuOpen" 
+             class="md:hidden absolute top-20 left-0 w-full bg-white border-b border-gray-100 shadow-xl overflow-hidden transition-all duration-300"
+             x-transition>
+            <div class="px-6 py-8">
+                <?php
+                wp_nav_menu([
+                    'theme_location' => 'primary-menu',
+                    'container'      => false,
+                    'menu_class'     => 'flex flex-col gap-6',
+                    'fallback_cb'    => '__return_false',
+                ]);
+                ?>
+                <?php if (!has_nav_menu('primary-menu')) : ?>
+                    <ul class="flex flex-col gap-6 list-none">
+                        <li><a href="<?php echo home_url(); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Home</a></li>
+                        <li><a href="<?php echo home_url(); ?>#subjects" class="text-lg font-bold text-slate-900 tracking-tight">Subjects</a></li>
+                        <li><a href="<?php echo home_url(); ?>/lessons" class="text-lg font-bold text-slate-900 tracking-tight">Lessons</a></li>
+                    </ul>
+                <?php endif; ?>
+            </div>
         </div>
-    </nav>
-</header>
+    </header>
+
+    <script>
+        (function() {
+            const { createApp, ref, nextTick } = Vue;
+            createApp({
+                setup() {
+                    const mobileMenuOpen = ref(false);
+                    const searchOpen = ref(false);
+                    const searchInput = ref(null);
+
+                    const toggleSearch = () => {
+                        searchOpen.value = !searchOpen.value;
+                        if (searchOpen.value) {
+                            nextTick(() => {
+                                searchInput.value?.focus();
+                            });
+                        }
+                    };
+
+                    return { mobileMenuOpen, searchOpen, searchInput, toggleSearch };
+                }
+            }).mount('#nav-app');
+        })();
+    </script>
+</div>

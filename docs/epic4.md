@@ -62,7 +62,7 @@ Goal: Create dedicated subject pages that show the syllabus of lessons for that 
 
 ***
 
-## Iteration 4.5 – Global Header Navigation
+## Iteration 4.5 – Global Header Navigation [x]
 
 Goal: Implement clean, consistent navigation across the entire site.
 

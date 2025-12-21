@@ -241,79 +241,81 @@ while (have_posts()) : the_post();
 </div>
 
 <script>
-    const { createApp, ref, onMounted, onUnmounted } = Vue;
-    createApp({
-        setup() {
-            const syllabus = <?php echo json_encode($syllabus_data); ?>;
-            const toc = <?php echo json_encode($toc_data); ?>;
-            
-            const isMobile = ref(false);
-            const syllabusOpen = ref(false);
-            const tocOpen = ref(false);
-            const activeTocSlug = ref('');
-            
-            const checkMobile = () => {
-                isMobile.value = window.innerWidth < 1024;
-                if (!isMobile.value) {
-                    // Force open states logically on desktop just in case
-                    syllabusOpen.value = true;
-                    tocOpen.value = true;
-                }
-            };
-
-            const toggleSyllabus = () => {
-                if (isMobile.value) syllabusOpen.value = !syllabusOpen.value;
-            };
-
-            const toggleToc = () => {
-                if (isMobile.value) tocOpen.value = !tocOpen.value;
-            };
-
-            // ScrollSpy Observer
-            let observer = null;
-            const setupObserver = () => {
-                const headings = document.querySelectorAll('main article h2, main article h3');
-                if (headings.length === 0) return;
-
-                const options = {
-                    root: null,
-                    rootMargin: '-100px 0px -60% 0px', // Hit zone around top of screen
-                    threshold: 0
+    (function() {
+        const { createApp, ref, onMounted, onUnmounted } = Vue;
+        createApp({
+            setup() {
+                const syllabus = <?php echo json_encode($syllabus_data); ?>;
+                const toc = <?php echo json_encode($toc_data); ?>;
+                
+                const isMobile = ref(false);
+                const syllabusOpen = ref(false);
+                const tocOpen = ref(false);
+                const activeTocSlug = ref('');
+                
+                const checkMobile = () => {
+                    isMobile.value = window.innerWidth < 1024;
+                    if (!isMobile.value) {
+                        // Force open states logically on desktop just in case
+                        syllabusOpen.value = true;
+                        tocOpen.value = true;
+                    }
                 };
 
-                observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            activeTocSlug.value = entry.target.id;
-                        }
-                    });
-                }, options);
+                const toggleSyllabus = () => {
+                    if (isMobile.value) syllabusOpen.value = !syllabusOpen.value;
+                };
 
-                headings.forEach(heading => observer.observe(heading));
-            };
+                const toggleToc = () => {
+                    if (isMobile.value) tocOpen.value = !tocOpen.value;
+                };
 
-            onMounted(() => {
-                checkMobile();
-                window.addEventListener('resize', checkMobile);
-                // Give time for DOM to render before observing
-                setTimeout(() => {
-                    setupObserver();
-                }, 100);
-            });
+                // ScrollSpy Observer
+                let observer = null;
+                const setupObserver = () => {
+                    const headings = document.querySelectorAll('main article h2, main article h3');
+                    if (headings.length === 0) return;
 
-            onUnmounted(() => {
-                window.removeEventListener('resize', checkMobile);
-                if (observer) observer.disconnect();
-            });
+                    const options = {
+                        root: null,
+                        rootMargin: '-100px 0px -60% 0px', // Hit zone around top of screen
+                        threshold: 0
+                    };
 
-            return { 
-                syllabus, toc, 
-                syllabusOpen, tocOpen, 
-                isMobile, toggleSyllabus, toggleToc, 
-                activeTocSlug 
+                    observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                activeTocSlug.value = entry.target.id;
+                            }
+                        });
+                    }, options);
+
+                    headings.forEach(heading => observer.observe(heading));
+                };
+
+                onMounted(() => {
+                    checkMobile();
+                    window.addEventListener('resize', checkMobile);
+                    // Give time for DOM to render before observing
+                    setTimeout(() => {
+                        setupObserver();
+                    }, 100);
+                });
+
+                onUnmounted(() => {
+                    window.removeEventListener('resize', checkMobile);
+                    if (observer) observer.disconnect();
+                });
+
+                return { 
+                    syllabus, toc, 
+                    syllabusOpen, tocOpen, 
+                    isMobile, toggleSyllabus, toggleToc, 
+                    activeTocSlug 
+                }
             }
-        }
-    }).mount('#lesson-app');
+        }).mount('#lesson-app');
+    })();
 </script>
 
 <?php endwhile; ?>

@@ -703,3 +703,14 @@ img {
     background: #ddd;
     margin: 3rem 0;
 }
+/* Global Navigation Menu Reset */
+#nav-app ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#nav-app li a {
+    text-decoration: none;
+    transition: color 0.2s;
+}

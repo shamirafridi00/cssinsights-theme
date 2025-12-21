@@ -140,6 +140,14 @@ function cssi_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'cssi_enqueue_assets');
 
+// Register Menus
+function cssi_register_menus() {
+    register_nav_menus([
+        'primary-menu' => 'Primary Menu'
+    ]);
+}
+add_action('after_setup_theme', 'cssi_register_menus');
+
 // Include Parsedown
 require_once get_template_directory() . '/Parsedown.php';
 
