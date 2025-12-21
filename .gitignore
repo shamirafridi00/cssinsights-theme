@@ -1,0 +1,16 @@
+# WordPress Defaults
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup-db/
+
+# System
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+
+# IDE
+.vscode/
+.idea/
