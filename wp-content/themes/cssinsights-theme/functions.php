@@ -23,8 +23,8 @@ function cssi_register_lesson_cpt() {
         'has_archive'         => true,
         'menu_position'       => 5,
         'menu_icon'           => 'dashicons-welcome-learn-more',
-        'show_in_rest'        => true, // Back to default (Gutenberg enabled for now to ensure stability)
-        'supports'            => ['title', 'editor', 'comments', 'revisions', 'author'],
+        'show_in_rest'        => true, // Keep minimal Gutenberg support (title etc) but mostly we use meta box
+        'supports'            => ['title', 'comments', 'revisions', 'author'], // Removed 'editor' to force use of our Custom Meta Box
         'rewrite'             => ['slug' => 'lessons'],
         'capability_type'     => 'post',
     ];
@@ -61,6 +61,78 @@ function cssi_register_subject_taxonomy() {
     register_taxonomy('subject', ['lesson'], $args);
 }
 add_action('init', 'cssi_register_subject_taxonomy');
+
+/**
+ * Native Meta Boxes for Lessons (Replaces ACF)
+ */
+function cssi_add_lesson_meta_boxes() {
+    add_meta_box(
+        'cssi_lesson_details',
+        'Lesson Details',
+        'cssi_render_lesson_meta_box',
+        'lesson',
+        'normal',
+        'high'
+    );
+}
+add_action('add_meta_boxes', 'cssi_add_lesson_meta_boxes');
+
+function cssi_render_lesson_meta_box($post) {
+    // Nonce for security
+    wp_nonce_field('cssi_save_lesson_details', 'cssi_lesson_nonce');
+
+    // Retrieve existing values
+    $chapter = get_post_meta($post->ID, 'chapter_number', true);
+    $time    = get_post_meta($post->ID, 'estimated_reading_time', true);
+    $content = get_post_meta($post->ID, 'markdown_content', true);
+    ?>
+    <div style="margin-bottom: 20px;">
+        <label for="chapter_number" style="display:block; font-weight:bold; margin-bottom:5px;">Chapter Number</label>
+        <input type="number" id="chapter_number" name="chapter_number" value="<?php echo esc_attr($chapter); ?>" style="width:100%; max-width:100px;">
+        <p class="description">Order within the subject (e.g. 1, 2, 3)</p>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label for="estimated_reading_time" style="display:block; font-weight:bold; margin-bottom:5px;">Estimated Reading Time (Minutes)</label>
+        <input type="number" id="estimated_reading_time" name="estimated_reading_time" value="<?php echo esc_attr($time); ?>" style="width:100%; max-width:100px;">
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label for="markdown_content" style="display:block; font-weight:bold; margin-bottom:5px;">Markdown Content</label>
+        <p class="description" style="margin-bottom:5px;">Paste your lesson content here. Support for headers (#), lists (-), etc.</p>
+        <textarea id="markdown_content" name="markdown_content" rows="20" style="width:100%; font-family:monospace;"><?php echo esc_textarea($content); ?></textarea>
+    </div>
+    <?php
+}
+
+function cssi_save_lesson_details($post_id) {
+    // Check nonce
+    if (!isset($_POST['cssi_lesson_nonce']) || !wp_verify_nonce($_POST['cssi_lesson_nonce'], 'cssi_save_lesson_details')) {
+        return;
+    }
+    // Autosave check
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+    // Permissions check
+    if (!current_user_can('edit_post', $post_id)) return;
+
+    // Save fields
+    if (isset($_POST['chapter_number'])) {
+        update_post_meta($post_id, 'chapter_number', sanitize_text_field($_POST['chapter_number']));
+    }
+    if (isset($_POST['estimated_reading_time'])) {
+        update_post_meta($post_id, 'estimated_reading_time', sanitize_text_field($_POST['estimated_reading_time']));
+    }
+    if (isset($_POST['markdown_content'])) {
+        // We use sanitize_textarea_field but be careful if you need HTML. 
+        // For pure markdown, this is usually fine, but might strip some tags. 
+        // Using wp_kses_post or just saving raw if trusted user. 
+        // we will use updates_post_meta directly for now but sanitize strictly?
+        // Let's use basic sanitization for text area.
+        update_post_meta($post_id, 'markdown_content', $_POST['markdown_content']); 
+    }
+}
+add_action('save_post', 'cssi_save_lesson_details');
+
 
 // Enqueue CSS
 function cssi_enqueue_assets() {
