@@ -351,21 +351,42 @@ function cssi_breadcrumbs() {
     echo '</nav>';
 }
 
+add_action('widgets_init', 'cssi_remove_recent_comments_style');
+
 /**
- * Security Hardening & Plugin Compatibility (Iteration 5.6)
+ * Security Hardening (Iteration 5.8)
+ */
+
+// Hide login errors to prevent account enumeration
+function cssi_hide_login_errors() {
+    return 'Something is wrong!';
+}
+add_filter('login_errors', 'cssi_hide_login_errors');
+
+// Remove WP version from scripts and styles
+function cssi_remove_wp_version_strings($src) {
+    if (strpos($src, 'ver=' . get_bloginfo('version'))) {
+        $src = remove_query_arg('ver', $src);
+    }
+    return $src;
+}
+add_filter('script_loader_src', 'cssi_remove_wp_version_strings');
+add_filter('style_loader_src', 'cssi_remove_wp_version_strings');
+
+// Hide WP version from generator meta tag (Already in 5.6, but ensuring here)
+remove_action('wp_head', 'wp_generator');
+
+/**
+ * Security Headers & Hardening (Continued)
  */
 function cssi_security_hardening() {
-    // Remove WP Version for security
-    remove_action('wp_head', 'wp_generator');
-    
     // Disable XML-RPC (common attack vector)
     add_filter('xmlrpc_enabled', '__return_false');
     
-    // Remove RSD Link
+    // Remove unnecessary header links
     remove_action('wp_head', 'rsd_link');
-    
-    // Remove wlwmanifest Link
     remove_action('wp_head', 'wlwmanifest_link');
+    remove_action('wp_head', 'wp_shortlink_wp_head');
 }
 add_action('init', 'cssi_security_hardening');
 

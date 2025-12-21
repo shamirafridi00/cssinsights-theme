@@ -109,7 +109,7 @@ Goal: Enable discussion without spam, bots, or abuse.
 
 ---
 
-## Iteration 5.8 – Security Headers and Best Practices
+## Iteration 5.8 – Security Headers and Best Practices [x]
 
 Goal: Add security headers and harden the WordPress installation.
 
