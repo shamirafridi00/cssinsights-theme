@@ -22,8 +22,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS (Deferred for performance) -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography" defer></script>
+    <!-- Tailwind CSS (Remove defer to ensure template scripts can run immediately) -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
     <script>
         window.addEventListener('load', () => { document.body.classList.add('loaded'); });
         tailwind.config = {
@@ -37,8 +37,8 @@
             }
         }
     </script>
-    <!-- Vue.js 3 (Async) -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
+    <!-- Vue.js 3 (Remove defer) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

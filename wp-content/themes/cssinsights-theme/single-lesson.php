@@ -88,20 +88,20 @@ while (have_posts()) : the_post();
     
     <!-- HEADER -->
     <header class="bg-white border-b border-gray-200">
-        <div class="max-w-[1440px] mx-auto px-6 py-10 lg:py-16">
+        <div class="max-w-[1440px] mx-auto px-6 py-4 lg:py-6">
             <div class="max-w-4xl">
                 <!-- Breadcrumbs -->
                 <?php cssi_breadcrumbs(); ?>
 
                 <!-- Title -->
-                <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+                <h1 class="text-3xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
                     <?php the_title(); ?>
                 </h1>
 
                 <!-- Featured Image (Iteration 5.5) -->
                 <?php if (has_post_thumbnail()) : ?>
-                    <div class="mb-10 rounded-3xl overflow-hidden shadow-2xl shadow-blue-500/10 border border-slate-100">
-                        <?php the_post_thumbnail('lesson-hero', ['class' => 'w-full h-auto object-cover']); ?>
+                    <div class="mb-8 rounded-2xl overflow-hidden shadow-xl shadow-blue-500/5 border border-slate-100 max-h-[300px]">
+                        <?php the_post_thumbnail('lesson-hero', ['class' => 'w-full h-full object-cover']); ?>
                     </div>
                 <?php endif; ?>
 
