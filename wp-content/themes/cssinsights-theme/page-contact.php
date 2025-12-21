@@ -50,7 +50,14 @@ get_header(); ?>
                     <h2 class="text-2xl font-bold text-slate-900 mb-8">Send us a message</h2>
                     
                     <?php if (has_block('gravityforms/form') || has_block('contact-form-7/contact-form-7')) : ?>
-                        <?php the_content(); ?>
+                    <?php 
+                    $content = get_the_content();
+                    if (strpos($content, '<p>') === false && strpos($content, '<!-- wp:') === false) {
+                        $Parsedown = new Parsedown();
+                        $content = $Parsedown->text($content);
+                    }
+                    echo apply_filters('the_content', $content);
+                    ?>
                     <?php else : ?>
                         <!-- Fallback Premium Styled Form (Static UI for demo) -->
                         <form action="#" method="POST" class="space-y-6">

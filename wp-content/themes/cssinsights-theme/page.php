@@ -26,7 +26,17 @@
                         </div>
                     <?php endif; ?>
 
-                    <?php the_content(); ?>
+                    <?php 
+                    $content = get_the_content();
+                    // If content doesn't look like Gutenberg blocks/HTML, process as Markdown
+                    if (strpos($content, '<p>') === false && strpos($content, '<!-- wp:') === false) {
+                        $Parsedown = new Parsedown();
+                        $content = $Parsedown->text($content);
+                    }
+                    $content = apply_filters('the_content', $content);
+                    $content = cssi_optimize_images_in_html($content);
+                    echo $content;
+                    ?>
                 </article>
 
                 <!-- SIDEBAR / INFO BOX -->
