@@ -118,7 +118,7 @@ Goal: Consistent breadcrumbs on all pages help users understand their location.
 
 ***
 
-## Iteration 4.9 – Responsive Navigation and Mobile Experience
+## Iteration 4.9 – Responsive Navigation and Mobile Experience [x]
 
 Goal: Ensure entire site works perfectly on phones and tablets.
 

@@ -121,16 +121,17 @@ while (have_posts()) : the_post();
              <!-- Increased Top Offset for Sticky -->
              <div class="lg:sticky lg:top-32 transition-all duration-300">
                 
-                <!-- Toggle Header -->
-                <div class="mb-4 flex justify-between items-center cursor-pointer lg:cursor-default group"
+                <!-- Toggle Header (Optimized for Mobile) -->
+                <div class="mb-4 flex justify-between items-center cursor-pointer lg:cursor-default group p-3 -mx-3 rounded-xl transition-all"
+                     :class="{'bg-slate-50 border border-slate-100': isMobile && syllabusOpen, 'hover:bg-slate-50': isMobile}"
                      @click="toggleSyllabus">
-                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider transition-colors"
-                         :class="{'group-hover:text-slate-600': isMobile}">
+                     <h3 class="text-xs font-bold uppercase tracking-wider transition-colors"
+                         :class="(isMobile && syllabusOpen) ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600'">
                         Course Syllabus
                      </h3>
                      <!-- Icon (Mobile Only) -->
                      <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-300 lg:hidden" 
-                          :class="syllabusOpen ? 'rotate-180' : ''" 
+                          :class="syllabusOpen ? 'rotate-180 text-blue-600' : ''" 
                           fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                      </svg>
@@ -168,15 +169,16 @@ while (have_posts()) : the_post();
         <aside class="lg:col-span-2 order-2 lg:order-3">
             <div class="lg:sticky lg:top-32 transition-all duration-300">
                  
-                 <!-- Toggle Header -->
-                 <div class="mb-4 flex justify-between items-center cursor-pointer lg:cursor-default group"
+                 <!-- Toggle Header (Optimized for Mobile) -->
+                 <div class="mb-4 flex justify-between items-center cursor-pointer lg:cursor-default group p-3 -mx-3 rounded-xl transition-all"
+                      :class="{'bg-slate-50 border border-slate-100': isMobile && tocOpen, 'hover:bg-slate-50': isMobile}"
                       @click="toggleToc">
-                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider transition-colors"
-                         :class="{'group-hover:text-slate-600': isMobile}">
+                     <h3 class="text-xs font-bold uppercase tracking-wider transition-colors"
+                         :class="(isMobile && tocOpen) ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600'">
                         On This Page
                      </h3>
                      <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-300 lg:hidden" 
-                          :class="tocOpen ? 'rotate-180' : ''" 
+                          :class="tocOpen ? 'rotate-180 text-blue-600' : ''" 
                           fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                      </svg>

@@ -97,10 +97,17 @@
             </div>
         </nav>
 
-        <!-- Mobile Menu Overlay -->
-        <div v-show="mobileMenuOpen" 
-             class="md:hidden absolute top-20 left-0 w-full bg-white border-b border-gray-100 shadow-xl overflow-hidden transition-all duration-300"
-             x-transition>
+        <!-- Mobile Menu Overlay (Refined Transition) -->
+        <transition
+            enter-active-class="transition duration-300 ease-out"
+            enter-from-class="opacity-0 -translate-y-4"
+            enter-to-class="opacity-100 translate-y-0"
+            leave-active-class="transition duration-200 ease-in"
+            leave-from-class="opacity-100 translate-y-0"
+            leave-to-class="opacity-0 -translate-y-4"
+        >
+            <div v-if="mobileMenuOpen" 
+                 class="md:hidden absolute top-20 left-0 w-full bg-white border-b border-gray-100 shadow-xl overflow-hidden z-40">
             <div class="px-6 py-8">
                 <?php
                 wp_nav_menu([
