@@ -59,7 +59,7 @@ Goal: Achieve fast initial paint and minimal blocking resources.
 
 ***
 
-## Iteration 5.5 – Responsive Images and Media Optimization
+## Iteration 5.5 – Responsive Images and Media Optimization [x]
 
 Goal: Serve appropriately sized images that load fast on all devices.
 

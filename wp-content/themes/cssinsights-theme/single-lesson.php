@@ -42,6 +42,7 @@ while (have_posts()) : the_post();
         $markdown = preg_replace('/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp)(\?\S*)?$/m', '![]($0)', $markdown);
         $Parsedown = new Parsedown();
         $raw_html = $Parsedown->text($markdown);
+        $raw_html = cssi_optimize_images_in_html($raw_html); // Iteration 5.5 optimization
         $html_content = preg_replace_callback('/(<h([2-3])>)(.*?)(<\/h[2-3]>)/i', function($m) use (&$toc_data) {
             $slug = sanitize_title(strip_tags($m[3]));
             $toc_data[] = ['level' => (int)$m[2], 'text' => strip_tags($m[3]), 'slug' => $slug];
@@ -96,6 +97,13 @@ while (have_posts()) : the_post();
                 <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
                     <?php the_title(); ?>
                 </h1>
+
+                <!-- Featured Image (Iteration 5.5) -->
+                <?php if (has_post_thumbnail()) : ?>
+                    <div class="mb-10 rounded-3xl overflow-hidden shadow-2xl shadow-blue-500/10 border border-slate-100">
+                        <?php the_post_thumbnail('lesson-hero', ['class' => 'w-full h-auto object-cover']); ?>
+                    </div>
+                <?php endif; ?>
 
                 <!-- Meta -->
                 <div class="flex flex-wrap gap-4 items-center text-sm text-slate-500 font-medium">

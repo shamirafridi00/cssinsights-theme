@@ -152,11 +152,49 @@ add_action('wp_enqueue_scripts', 'cssi_enqueue_assets');
 // Theme Setup
 function cssi_theme_setup() {
     add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
+    
+    // Custom Image Sizes (Iteration 5.5)
+    add_image_size('lesson-hero', 1200, 600, true);
+    add_image_size('lesson-card', 600, 400, true);
+    add_image_size('subject-icon', 100, 100, true);
+
     register_nav_menus([
         'primary-menu' => 'Primary Menu'
     ]);
 }
 add_action('after_setup_theme', 'cssi_theme_setup');
+
+// Add custom sizes to Media Library selection
+function cssi_custom_image_sizes($sizes) {
+    return array_merge($sizes, [
+        'lesson-hero' => 'Lesson Hero',
+        'lesson-card' => 'Lesson Card'
+    ]);
+}
+add_filter('image_size_names_choose', 'cssi_custom_image_sizes');
+
+/**
+ * Image Optimization Helper (Iteration 5.5)
+ * Adds loading="lazy" and decoding="async" to images in HTML content.
+ */
+function cssi_optimize_images_in_html($html) {
+    if (empty($html)) return $html;
+    
+    // Add loading="lazy" if not present
+    $html = preg_replace_callback('/<img\s+([^>]*?)src=["\']([^"\']+)["\']([^>]*?)>/i', function($m) {
+        $attrs = $m[1] . $m[3];
+        if (strpos($attrs, 'loading=') === false) {
+            $attrs .= ' loading="lazy"';
+        }
+        if (strpos($attrs, 'decoding=') === false) {
+            $attrs .= ' decoding="async"';
+        }
+        return '<img src="' . $m[2] . '" ' . trim($attrs) . '>';
+    }, $html);
+    
+    return $html;
+}
 
 /**
  * Dynamic SEO Titles (Iteration 5.2)
