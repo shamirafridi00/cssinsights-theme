@@ -35,7 +35,7 @@
     </header>
 
     <div class="lesson-layout">
-        <!-- Left Sidebar: Syllabus (Iter 3.4) -->
+        <!-- Left Sidebar: Syllabus -->
         <aside class="lesson-sidebar left-sidebar">
             <h3 style="margin-bottom: 1rem;">
                 <?php echo isset($subject_term) ? esc_html($subject_term->name) : 'Syllabus'; ?>
@@ -60,7 +60,7 @@
                 $syllabus_query = new WP_Query($args);
 
                 if ($syllabus_query->have_posts()) {
-                    $current_lesson_id = get_queried_object_id(); // The ID of the main lesson page we are viewing
+                    $current_lesson_id = get_queried_object_id();
                     echo '<ul style="list-style: none; padding: 0; margin: 0;">';
                     while ($syllabus_query->have_posts()) {
                         $syllabus_query->the_post();
@@ -80,7 +80,7 @@
                         echo '</li>';
                     }
                     echo '</ul>';
-                    wp_reset_postdata(); // Important! Reset after secondary query
+                    wp_reset_postdata();
                 } else {
                     echo '<p>No lessons found.</p>';
                 }
@@ -90,53 +90,56 @@
             ?>
         </aside>
 
-        <!-- Main Content (Modified for TOC) -->
-        <main class="lesson-content">
-            <?php 
-            $toc_items = []; // Store headings for TOC
+        <!-- Center Column: Content + Comments -->
+        <div class="lesson-center-column">
+            <main class="lesson-content">
+                <?php 
+                $toc_items = []; // Store headings for TOC
 
-            if ($markdown) {
-                // 1. Auto-convert bare image URLs (Iter 3.2)
-                $markdown = preg_replace(
-                    '/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp)(\?\S*)?$/m', 
-                    '![]($0)', 
-                    $markdown
-                );
+                if ($markdown) {
+                    $markdown = preg_replace(
+                        '/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp)(\?\S*)?$/m', 
+                        '![]($0)', 
+                        $markdown
+                    );
 
-                // 2. Render HTML
-                $Parsedown = new Parsedown();
-                $html = $Parsedown->text($markdown);
+                    $Parsedown = new Parsedown();
+                    $html = $Parsedown->text($markdown);
 
-                // 3. Post-process HTML to find Headings and inject IDs (Iter 3.6)
-                // Matches <h2>Title</h2> or <h3>Title</h3>
-                $html = preg_replace_callback(
-                    '/(<h([2-3])>)(.*?)(<\/h[2-3]>)/i',
-                    function ($matches) use (&$toc_items) {
-                        $level = $matches[2]; // 2 or 3
-                        $text  = strip_tags($matches[3]);
-                        $slug  = sanitize_title($text);
-                        
-                        // Add to TOC array
-                        $toc_items[] = [
-                            'level' => $level,
-                            'text'  => $text,
-                            'slug'  => $slug
-                        ];
+                    $html = preg_replace_callback(
+                        '/(<h([2-3])>)(.*?)(<\/h[2-3]>)/i',
+                        function ($matches) use (&$toc_items) {
+                            $level = $matches[2];
+                            $text  = strip_tags($matches[3]);
+                            $slug  = sanitize_title($text);
+                            $toc_items[] = [
+                                'level' => $level,
+                                'text'  => $text,
+                                'slug'  => $slug
+                            ];
+                            return "<h$level id=\"$slug\">" . $matches[3] . "</h$level>";
+                        },
+                        $html
+                    );
 
-                        // Return modified heading with ID
-                        return "<h$level id=\"$slug\">" . $matches[3] . "</h$level>";
-                    },
-                    $html
-                );
+                    echo $html;
+                } else {
+                    echo '<p>No content entered.</p>';
+                }
+                ?>
+            </main>
 
-                echo $html;
-            } else {
-                echo '<p>No content entered.</p>';
-            }
-            ?>
-        </main>
+            <!-- Comments Section -->
+            <div class="lesson-comments">
+                <?php 
+                if (comments_open() || get_comments_number()) {
+                    comments_template();
+                }
+                ?>
+            </div>
+        </div>
 
-        <!-- Right Sidebar: TOC (Iter 3.6) -->
+        <!-- Right Sidebar: TOC -->
         <aside class="lesson-sidebar right-sidebar">
             <h3>In this article</h3>
             <?php if (!empty($toc_items)) : ?>
