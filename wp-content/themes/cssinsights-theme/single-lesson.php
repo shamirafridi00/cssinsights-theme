@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<div class="container" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+<div class="container" style="padding: 2rem;">
     <?php while (have_posts()) : the_post(); 
         $chapter = get_post_meta(get_the_ID(), 'chapter_number', true);
         $time = get_post_meta(get_the_ID(), 'estimated_reading_time', true);
@@ -23,16 +23,39 @@
                 <h1 class="entry-title" style="font-size: 2.5rem; margin: 0;"><?php the_title(); ?></h1>
             </header>
 
-            <div class="entry-content lesson-content">
-                <?php 
-                if ($markdown) {
-                    $Parsedown = new Parsedown();
-                    echo $Parsedown->text($markdown);
-                } else {
-                    echo '<p>No content entered.</p>';
-                }
-                ?>
-            </div>
+    <div class="lesson-layout">
+        <!-- Left Sidebar: Syllabus -->
+        <aside class="lesson-sidebar left-sidebar">
+            <h3>Syllabus</h3>
+            <p><em>(Lessons list coming soon)</em></p>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="lesson-content">
+            <?php 
+            if ($markdown) {
+                // Iteration 3.2: Auto-convert bare image URLs to Markdown images
+                // Regex looks for lines starting with http/s and ending with image extension
+                $markdown = preg_replace(
+                    '/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp)(\?\S*)?$/m', 
+                    '![]($0)', 
+                    $markdown
+                );
+
+                $Parsedown = new Parsedown();
+                echo $Parsedown->text($markdown);
+            } else {
+                echo '<p>No content entered.</p>';
+            }
+            ?>
+        </main>
+
+        <!-- Right Sidebar: TOC -->
+        <aside class="lesson-sidebar right-sidebar">
+            <h3>In this article</h3>
+            <p><em>(TOC coming soon)</em></p>
+        </aside>
+    </div>
         </article>
     <?php endwhile; ?>
 </div>
