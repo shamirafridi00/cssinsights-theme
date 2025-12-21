@@ -130,7 +130,7 @@ Goal: Add security headers and harden the WordPress installation.
 
 ***
 
-## Iteration 5.9 – Core Web Vitals Optimization
+## Iteration 5.9 – Core Web Vitals Optimization [x]
 
 Goal: Pass all Google Core Web Vitals metrics.
 
