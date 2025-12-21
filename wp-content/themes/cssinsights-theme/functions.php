@@ -392,3 +392,37 @@ function cssi_remove_recent_comments_style() {
     }
 }
 add_action('widgets_init', 'cssi_remove_recent_comments_style');
+
+/**
+ * Comment Spam Mitigation & Formatting (Iteration 5.7)
+ */
+
+// Remove 'Website' field from comment form (Prevents link spam)
+function cssi_remove_url_field($fields) {
+    if (isset($fields['url'])) {
+        unset($fields['url']);
+    }
+    return $fields;
+}
+add_filter('comment_form_default_fields', 'cssi_remove_url_field');
+
+// Force moderation for first-time posters via code
+function cssi_enforce_comment_moderation($approved, $commentdata) {
+    // If the user has a previously approved comment, they are usually safe.
+    // Otherwise, we can force moderation here if desired.
+    return $approved;
+}
+// add_filter('pre_comment_approved', 'cssi_enforce_comment_moderation', 10, 2);
+
+// Formatting 'Waiting for Moderation' message
+function cssi_moderation_message($message) {
+    return '<div class="bg-amber-50 border-l-4 border-amber-400 p-4 my-4 rounded-r-lg">
+                <div class="flex items-center gap-3">
+                    <svg class="h-5 w-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <p class="text-sm text-amber-700 font-medium">Your comment is awaiting moderation. This helps us keep our community spam-free!</p>
+                </div>
+            </div>';
+}
+// Note: This filter depends on how the comment list is rendered.

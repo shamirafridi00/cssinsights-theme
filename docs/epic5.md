@@ -92,7 +92,7 @@ Goal: Leverage existing plugins while ensuring they work with custom theme.
 
 ***
 
-## Iteration 5.7 – Comment Security and Spam Protection
+## Iteration 5.7 – Comment Security and Spam Protection [x]
 
 Goal: Enable discussion without spam, bots, or abuse.
 

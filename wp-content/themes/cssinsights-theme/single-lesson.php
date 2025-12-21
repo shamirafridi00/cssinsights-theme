@@ -232,14 +232,11 @@ while (have_posts()) : the_post();
             </article>
 
             <!-- Comments -->
-            <?php if (comments_open() || get_comments_number()): ?>
-                <div class="mt-12 pt-10 border-t border-gray-200">
-                    <h3 class="text-xl font-bold text-slate-900 mb-6">Discussion</h3>
-                    <div class="bg-white p-6 md:p-8 rounded-2xl border border-gray-100 shadow-[0_2px_15px_rgb(0,0,0,0.02)]" v-pre>
-                        <?php comments_template(); ?>
-                    </div>
-                </div>
-            <?php endif; ?>
+            <?php 
+            if (comments_open() || get_comments_number()) {
+                comments_template(); 
+            }
+            ?>
         </main>
 
     </div>
