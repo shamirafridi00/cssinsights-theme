@@ -18,24 +18,7 @@ Goal: Ensure all templates produce clean, crawlable HTML that search engines und
 
 ---
 
-## Iteration 5.2 – On-Page SEO Elements (Titles, Meta, Schema) [x]
-
-Goal: Optimize every page for Google ranking with proper titles, descriptions, and structured data.
-
-- Implement dynamic `<title>` tags in `header.php`:
-  - Homepage: "CSS Exam Preparation | Complete Syllabus Coverage".  
-  - Lesson: "Chapter X: [Title] | [Subject] | CSS Insights".  
-  - Subject archive: "[Subject Name] Syllabus (X Lessons) | CSS Insights".  
-- Add meta description generation using post excerpts or ACF content previews (max 160 chars).  
-- Implement Open Graph and Twitter Card meta tags for social sharing of lessons.  
-- Add basic JSON-LD schema markup for educational content:
-  - `Course` schema for subjects.  
-  - `Article` or `LearningResource` schema for lessons.  
-- Test meta tags render correctly using Facebook debugger and Google Rich Results Test.
-
----
-
-## Iteration 5.3 – Readability-Optimized Typography System
+## Iteration 5.3 – Readability-Optimized Typography System [x]
 
 Goal: Create a typography scale and spacing system tuned for long-form academic reading.
 

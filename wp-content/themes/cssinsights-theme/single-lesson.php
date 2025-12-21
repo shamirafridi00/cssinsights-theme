@@ -206,15 +206,18 @@ while (have_posts()) : the_post();
         <!-- CENTER: ARTICLE -->
         <!-- Mobile: Order 3. Desktop: Order 2. Col-span 8 -->
         <main class="lg:col-span-8 order-3 lg:order-2 min-w-0">
-            <article class="prose prose-slate prose-xl max-w-none 
+            <article class="prose prose-slate prose-lg lg:prose-xl mx-auto
+                            max-w-[var(--max-width-content)]
                             prose-headings:font-bold prose-headings:text-slate-900 prose-headings:tracking-tight
-                            prose-p:leading-relaxed prose-p:text-slate-600
+                            prose-p:leading-[1.8] prose-p:text-slate-600 prose-p:mb-8
                             prose-a:text-blue-600 prose-a:no-underline prose-a:border-b prose-a:border-blue-200 hover:prose-a:border-blue-600 prose-a:transition-colors
-                            prose-pre:bg-slate-900 prose-pre:shadow-lg prose-pre:rounded-xl
+                            prose-blockquote:border-l-4 prose-blockquote:border-blue-500 prose-blockquote:bg-blue-50/50 prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-lg prose-blockquote:italic prose-blockquote:text-slate-700
+                            prose-pre:bg-slate-900 prose-pre:shadow-xl prose-pre:rounded-2xl
+                            prose-code:text-blue-600 prose-code:bg-blue-50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
                             prose-img:mx-auto prose-img:block prose-img:max-w-full prose-img:h-auto prose-img:object-contain
-                            prose-img:rounded-2xl prose-img:shadow-[0_20px_50px_rgba(0,0,0,0.1)] prose-img:ring-1 prose-img:ring-slate-100
+                            prose-img:rounded-3xl prose-img:shadow-[0_30px_60px_rgba(0,0,0,0.12)] prose-img:ring-1 prose-img:ring-slate-100
                             prose-img:transform prose-img:transition-transform prose-img:duration-700 hover:prose-img:scale-[1.01]
-                            bg-white p-6 md:p-12 rounded-2xl border border-gray-100 shadow-[0_2px_20px_rgb(0,0,0,0.02)]"
+                            bg-white p-8 md:p-16 rounded-3xl border border-gray-100 shadow-[0_4px_30px_rgb(0,0,0,0.03)]"
                     v-pre>
                 
                 <?php echo $html_content ?: '<p class="text-slate-400 italic">Content coming soon...</p>'; ?>
