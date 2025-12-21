@@ -23,7 +23,7 @@ Lessons are grouped by **Subjects**, corresponding to the CSS exam papers.
   - English Essay / Composition
 
 ## 3. Metadata Fields
-Each lesson requires specific metadata for organization and display. We will use Advanced Custom Fields (ACF) for these.
+Each lesson requires specific metadata for organization and display. We are using **Native WordPress Meta Boxes** (Custom Fields) instead of plugins to ensure stability and zero dependencies.
 
 | Field Name | Type | Description | Example |
 | :--- | :--- | :--- | :--- |
