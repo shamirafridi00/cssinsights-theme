@@ -90,7 +90,7 @@ while (have_posts()) : the_post();
 
     <!-- CONTENT GRID -->
     <!-- Changed Grid to 2-8-2 for wider content (lg:col-span-8) -->
-    <div class="max-w-[1600px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <div class="max-w-[1600px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         
         <!-- LEFT: SYLLABUS -->
         <!-- Mobile: Order 1. Desktop: Order 1. Col-span 2 -->

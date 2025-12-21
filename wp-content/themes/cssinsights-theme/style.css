@@ -9,6 +9,7 @@ Text Domain: cssinsights-theme
 
 /* Basic Reset & Typography (Epic 1/3) */
 html {
+    scroll-behavior: smooth;
     /* Removed scroll-behavior: smooth to fix page reload scrolling issue */
 }
 
