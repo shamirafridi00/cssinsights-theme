@@ -17,6 +17,24 @@
                 <p class="text-lg lg:text-2xl text-slate-300 font-medium leading-relaxed mb-10 max-w-2xl mx-auto">
                     Expertly curated lessons and syllabus coverage for International Relations, Current Affairs, and core CSS subjects.
                 </p>
+
+                <!-- Search Bar (Iteration 4.3) -->
+                <div class="max-w-2xl mx-auto mb-12">
+                    <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="relative group">
+                        <input type="search" 
+                               name="s" 
+                               placeholder="Search for lessons, topics, or chapters..." 
+                               class="w-full h-16 pl-14 pr-6 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full text-white placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/30 focus:bg-white/20 transition-all duration-300 shadow-2xl"
+                               value="<?php echo get_search_query(); ?>">
+                        <div class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-colors">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input type="hidden" name="post_type" value="lesson">
+                    </form>
+                </div>
+
                 <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
                     <a href="#subjects" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-blue-500/25">
                         Browse Subjects

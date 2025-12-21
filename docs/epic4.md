@@ -31,7 +31,7 @@ Goal: Display all CSS subjects as clickable cards below the hero, making it easy
 
 ---
 
-## Iteration 4.3 – Homepage Search Functionality
+## Iteration 4.3 – Homepage Search Functionality [x]
 
 Goal: Add a prominent, styled search bar that targets lessons across all subjects.
 
