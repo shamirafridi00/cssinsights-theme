@@ -350,3 +350,45 @@ function cssi_breadcrumbs() {
     
     echo '</nav>';
 }
+
+/**
+ * Security Hardening & Plugin Compatibility (Iteration 5.6)
+ */
+function cssi_security_hardening() {
+    // Remove WP Version for security
+    remove_action('wp_head', 'wp_generator');
+    
+    // Disable XML-RPC (common attack vector)
+    add_filter('xmlrpc_enabled', '__return_false');
+    
+    // Remove RSD Link
+    remove_action('wp_head', 'rsd_link');
+    
+    // Remove wlwmanifest Link
+    remove_action('wp_head', 'wlwmanifest_link');
+}
+add_action('init', 'cssi_security_hardening');
+
+// Security Headers
+function cssi_add_security_headers($headers) {
+    if (!is_admin()) {
+        $headers['X-Content-Type-Options'] = 'nosniff';
+        $headers['X-Frame-Options'] = 'SAMEORIGIN';
+        $headers['X-XSS-Protection'] = '1; mode=block';
+        $headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
+    }
+    return $headers;
+}
+add_filter('wp_headers', 'cssi_add_security_headers');
+
+// Clean up recent comments style (plugin safety)
+function cssi_remove_recent_comments_style() {
+    global $wp_widget_factory;
+    if (isset($wp_widget_factory->widgets['WP_Widget_Recent_Comments'])) {
+        remove_action('wp_head', [
+            $wp_widget_factory->widgets['WP_Widget_Recent_Comments'],
+            'recent_comments_style'
+        ]);
+    }
+}
+add_action('widgets_init', 'cssi_remove_recent_comments_style');

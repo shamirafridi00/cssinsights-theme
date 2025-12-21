@@ -43,6 +43,7 @@
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
 <div id="nav-app" v-cloak>
     <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
         <nav class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between">

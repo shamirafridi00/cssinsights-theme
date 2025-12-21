@@ -75,7 +75,7 @@ Goal: Serve appropriately sized images that load fast on all devices.
 
 ***
 
-## Iteration 5.6 – Caching and Plugin Integration
+## Iteration 5.6 – Caching and Plugin Integration [x]
 
 Goal: Leverage existing plugins while ensuring they work with custom theme.
 
