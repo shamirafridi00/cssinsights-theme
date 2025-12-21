@@ -248,6 +248,7 @@ img {
     transition: border 0.2s, box-shadow 0.2s;
     box-sizing: border-box;
     /* Important for width */
+    resize: none;
 }
 
 .comment-form-author input:focus,

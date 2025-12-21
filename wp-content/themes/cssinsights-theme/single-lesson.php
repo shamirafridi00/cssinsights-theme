@@ -54,6 +54,37 @@ while (have_posts()) : the_post();
 <!-- VUE APP -->
 <div id="lesson-app" class="bg-gray-50 min-h-screen text-slate-700 antialiased selection:bg-blue-100 selection:text-blue-900">
     
+    <style>
+        /* Lock comment textarea and style it to be premium */
+        #commentform textarea {
+            resize: none !important;
+            border-radius: 1rem !important;
+            border-color: #e2e8f0 !important;
+            padding: 1rem !important;
+            transition: all 0.3s ease;
+        }
+        #commentform textarea:focus {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+            outline: none !important;
+        }
+        #commentform .submit {
+            background-color: #0f172a !important;
+            color: white !important;
+            padding: 0.6rem 2rem !important;
+            border-radius: 9999px !important;
+            font-weight: 600 !important;
+            transition: all 0.3s ease !important;
+            cursor: pointer !important;
+            border: none !important;
+        }
+        #commentform .submit:hover {
+            background-color: #1e293b !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+    
     <!-- HEADER -->
     <header class="bg-white border-b border-gray-200">
         <div class="max-w-[1440px] mx-auto px-6 py-10 lg:py-16">
@@ -98,24 +129,25 @@ while (have_posts()) : the_post();
              <!-- Increased Top Offset for Sticky -->
              <div class="lg:sticky lg:top-32 transition-all duration-300">
                 
-                <!-- Toggle Header (Unified for Mobile & Desktop) -->
-                <!-- Mobile: Card style. Desktop: Clean text style with icon -->
-                <div class="mb-4 flex justify-between items-center cursor-pointer group"
-                     @click="syllabusOpen = !syllabusOpen">
-                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-slate-600 transition-colors">
+                <!-- Toggle Header -->
+                <div class="mb-4 flex justify-between items-center cursor-pointer lg:cursor-default group"
+                     @click="toggleSyllabus">
+                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider transition-colors"
+                         :class="{'group-hover:text-slate-600': isMobile}">
                         Course Syllabus
                      </h3>
-                     <!-- Icon (Always visible now, rotates) -->
-                     <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-300" 
+                     <!-- Icon (Mobile Only) -->
+                     <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-300 lg:hidden" 
                           :class="syllabusOpen ? 'rotate-180' : ''" 
                           fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                      </svg>
                 </div>
 
-                <!-- Syllabus Content (Animated Height) -->
+                <!-- Syllabus Content -->
                 <div class="overflow-hidden transition-all duration-300 origin-top"
-                     :class="syllabusOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0'">
+                     style="transition-property: max-height, opacity;"
+                     :class="(syllabusOpen || !isMobile) ? 'max-h-[80vh] lg:max-h-none opacity-100' : 'max-h-0 opacity-0'">
                      <nav class="relative border-l border-gray-100 ml-1.5 pl-3 py-1">
                          <ul class="space-y-1">
                              <li v-for="(lesson, idx) in syllabus" :key="idx" class="relative">
@@ -142,16 +174,16 @@ while (have_posts()) : the_post();
         <!-- RIGHT: TOC -->
         <!-- Mobile: Order 2. Desktop: Order 3. Col-span 2 -->
         <aside class="lg:col-span-2 order-2 lg:order-3">
-            <!-- Increased Top Offset for Sticky -->
             <div class="lg:sticky lg:top-32 transition-all duration-300">
                  
                  <!-- Toggle Header -->
-                 <div class="mb-4 flex justify-between items-center cursor-pointer group"
-                      @click="tocOpen = !tocOpen">
-                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-slate-600 transition-colors">
+                 <div class="mb-4 flex justify-between items-center cursor-pointer lg:cursor-default group"
+                      @click="toggleToc">
+                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider transition-colors"
+                         :class="{'group-hover:text-slate-600': isMobile}">
                         On This Page
                      </h3>
-                     <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-300" 
+                     <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-300 lg:hidden" 
                           :class="tocOpen ? 'rotate-180' : ''" 
                           fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -161,12 +193,14 @@ while (have_posts()) : the_post();
                  <!-- TOC Content -->
                  <div v-if="toc.length > 0" 
                       class="overflow-hidden transition-all duration-300 origin-top"
-                      :class="tocOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0'">
+                      style="transition-property: max-height, opacity;"
+                      :class="(tocOpen || !isMobile) ? 'max-h-[80vh] lg:max-h-none opacity-100' : 'max-h-0 opacity-0'">
                     <ul class="border-l border-gray-200 ml-1.5 pl-3 space-y-2 py-1">
                         <li v-for="(item, i) in toc" :key="i">
                             <a :href="'#' + item.slug" 
-                               class="block text-sm text-slate-500 hover:text-blue-600 transition-colors duration-200"
-                               :class="{'pl-3': item.level === 3}">
+                               class="block text-sm transition-colors duration-200"
+                               :class="activeTocSlug === item.slug ? 'text-blue-600 font-medium translate-x-1' : 'text-slate-500 hover:text-blue-600'"
+                               :style="item.level === 3 ? 'padding-left: 0.75rem' : ''">
                                 {{ item.text }}
                             </a>
                         </li>
@@ -183,7 +217,9 @@ while (have_posts()) : the_post();
                             prose-p:leading-relaxed prose-p:text-slate-600
                             prose-a:text-blue-600 prose-a:no-underline prose-a:border-b prose-a:border-blue-200 hover:prose-a:border-blue-600 prose-a:transition-colors
                             prose-pre:bg-slate-900 prose-pre:shadow-lg prose-pre:rounded-xl
-                            prose-img:rounded-xl prose-img:shadow-md
+                            prose-img:mx-auto prose-img:block prose-img:max-w-full prose-img:h-auto prose-img:object-contain
+                            prose-img:rounded-2xl prose-img:shadow-[0_20px_50px_rgba(0,0,0,0.1)] prose-img:ring-1 prose-img:ring-slate-100
+                            prose-img:transform prose-img:transition-transform prose-img:duration-700 hover:prose-img:scale-[1.01]
                             bg-white p-6 md:p-12 rounded-2xl border border-gray-100 shadow-[0_2px_20px_rgb(0,0,0,0.02)]"
                     v-pre>
                 
@@ -205,28 +241,77 @@ while (have_posts()) : the_post();
 </div>
 
 <script>
-    const { createApp, ref, onMounted } = Vue;
+    const { createApp, ref, onMounted, onUnmounted } = Vue;
     createApp({
         setup() {
             const syllabus = <?php echo json_encode($syllabus_data); ?>;
             const toc = <?php echo json_encode($toc_data); ?>;
-            // Default Open on Desktop, User can toggle. On Mobile, maybe default 'false'?
-            // Logic: width < 1024 ? false : true.
-            // For now, simplify: Default TRUE (as per 'just stick' comment implies usually seeing them).
-            const syllabusOpen = ref(true); 
-            const tocOpen = ref(true);
-            const mounted = ref(false);
+            
+            const isMobile = ref(false);
+            const syllabusOpen = ref(false);
+            const tocOpen = ref(false);
+            const activeTocSlug = ref('');
+            
+            const checkMobile = () => {
+                isMobile.value = window.innerWidth < 1024;
+                if (!isMobile.value) {
+                    // Force open states logically on desktop just in case
+                    syllabusOpen.value = true;
+                    tocOpen.value = true;
+                }
+            };
+
+            const toggleSyllabus = () => {
+                if (isMobile.value) syllabusOpen.value = !syllabusOpen.value;
+            };
+
+            const toggleToc = () => {
+                if (isMobile.value) tocOpen.value = !tocOpen.value;
+            };
+
+            // ScrollSpy Observer
+            let observer = null;
+            const setupObserver = () => {
+                const headings = document.querySelectorAll('main article h2, main article h3');
+                if (headings.length === 0) return;
+
+                const options = {
+                    root: null,
+                    rootMargin: '-100px 0px -60% 0px', // Hit zone around top of screen
+                    threshold: 0
+                };
+
+                observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            activeTocSlug.value = entry.target.id;
+                        }
+                    });
+                }, options);
+
+                headings.forEach(heading => observer.observe(heading));
+            };
 
             onMounted(() => {
-                setTimeout(() => { mounted.value = true; }, 50);
-                // Optional: Auto-close on mobile
-                if (window.innerWidth < 1024) {
-                    syllabusOpen.value = false;
-                    tocOpen.value = false;
-                }
+                checkMobile();
+                window.addEventListener('resize', checkMobile);
+                // Give time for DOM to render before observing
+                setTimeout(() => {
+                    setupObserver();
+                }, 100);
             });
 
-            return { syllabus, toc, syllabusOpen, tocOpen, mounted }
+            onUnmounted(() => {
+                window.removeEventListener('resize', checkMobile);
+                if (observer) observer.disconnect();
+            });
+
+            return { 
+                syllabus, toc, 
+                syllabusOpen, tocOpen, 
+                isMobile, toggleSyllabus, toggleToc, 
+                activeTocSlug 
+            }
         }
     }).mount('#lesson-app');
 </script>
