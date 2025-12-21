@@ -18,7 +18,7 @@ Goal: Ensure all templates produce clean, crawlable HTML that search engines und
 
 ---
 
-## Iteration 5.2 – On-Page SEO Elements (Titles, Meta, Schema)
+## Iteration 5.2 – On-Page SEO Elements (Titles, Meta, Schema) [x]
 
 Goal: Optimize every page for Google ranking with proper titles, descriptions, and structured data.
 

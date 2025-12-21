@@ -140,13 +140,112 @@ function cssi_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'cssi_enqueue_assets');
 
-// Register Menus
-function cssi_register_menus() {
+// Theme Setup
+function cssi_theme_setup() {
+    add_theme_support('title-tag');
     register_nav_menus([
         'primary-menu' => 'Primary Menu'
     ]);
 }
-add_action('after_setup_theme', 'cssi_register_menus');
+add_action('after_setup_theme', 'cssi_theme_setup');
+
+/**
+ * Dynamic SEO Titles (Iteration 5.2)
+ */
+function cssi_seo_titles($title_parts) {
+    if (is_front_page()) {
+        $title_parts['title'] = 'CSS Exam Preparation';
+        $title_parts['tagline'] = 'Complete Syllabus Coverage';
+        unset($title_parts['site']); // Hide site name if it's in tagline
+    } 
+    elseif (is_singular('lesson')) {
+        $post_id = get_the_ID();
+        $chapter = get_post_meta($post_id, 'chapter_number', true);
+        $terms = get_the_terms($post_id, 'subject');
+        $subject = ($terms && !is_wp_error($terms)) ? $terms[0]->name : '';
+        
+        $title_parts['title'] = ($chapter ? "Chapter $chapter: " : "") . get_the_title();
+        if ($subject) $title_parts['site'] = $subject . ' | CSS Insights';
+    } 
+    elseif (is_tax('subject')) {
+        $term = get_queried_object();
+        $title_parts['title'] = $term->name . " Syllabus (" . $term->count . " Lessons)";
+    }
+    
+    return $title_parts;
+}
+add_filter('document_title_parts', 'cssi_seo_titles');
+
+/**
+ * SEO Meta Tags and JSON-LD Schema (Iteration 5.2)
+ */
+function cssi_seo_meta_tags() {
+    $description = get_bloginfo('description');
+    $url = get_permalink();
+    $title = wp_get_document_title();
+    $type = 'website';
+    $schema = [];
+
+    if (is_front_page()) {
+        $description = 'The ultimate preparation hub for CSS aspirants. Master your exams with curated lessons, expert notes, and comprehensive syllabus coverage.';
+    }
+    elseif (is_singular('lesson')) {
+        $post_id = get_the_ID();
+        $content = get_post_meta($post_id, 'markdown_content', true);
+        if ($content) {
+            $description = wp_trim_words(strip_tags($content), 25, '...');
+        }
+        $type = 'article';
+        
+        // Schema for Lesson
+        $chapter = get_post_meta($post_id, 'chapter_number', true);
+        $schema = [
+            "@context" => "https://schema.org",
+            "@type" => "LearningResource",
+            "name" => get_the_title(),
+            "description" => $description,
+            "learningResourceType" => "Lesson",
+            "educationalLevel" => "CSS Competitive Exam",
+            "url" => $url,
+            "author" => ["@type" => "Organization", "name" => "CSS Insights"]
+        ];
+    }
+    elseif (is_tax('subject')) {
+        $term = get_queried_object();
+        $description = "Explore the complete " . $term->name . " syllabus with curated CSS preparation lessons and notes.";
+        
+        // Schema for Course/Subject
+        $schema = [
+            "@context" => "https://schema.org",
+            "@type" => "Course",
+            "name" => $term->name,
+            "description" => $description,
+            "provider" => ["@type" => "Organization", "name" => "CSS Insights", "sameAs" => home_url()]
+        ];
+    }
+
+    // Standard Meta Tags
+    echo "\n" . '<!-- SEO Meta Tags -->' . "\n";
+    echo '<meta name="description" content="' . esc_attr($description) . '">' . "\n";
+    
+    // Open Graph
+    echo '<meta property="og:title" content="' . esc_attr($title) . '">' . "\n";
+    echo '<meta property="og:description" content="' . esc_attr($description) . '">' . "\n";
+    echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
+    echo '<meta property="og:type" content="' . esc_attr($type) . '">' . "\n";
+    echo '<meta property="og:site_name" content="CSS Insights">' . "\n";
+
+    // Twitter Card
+    echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+    echo '<meta name="twitter:title" content="' . esc_attr($title) . '">' . "\n";
+    echo '<meta name="twitter:description" content="' . esc_attr($description) . '">' . "\n";
+
+    // JSON-LD Schema
+    if (!empty($schema)) {
+        echo '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>' . "\n";
+    }
+}
+add_action('wp_head', 'cssi_seo_meta_tags', 1);
 
 // Include Parsedown
 require_once get_template_directory() . '/Parsedown.php';
