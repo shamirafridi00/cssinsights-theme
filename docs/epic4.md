@@ -45,7 +45,7 @@ Goal: Add a prominent, styled search bar that targets lessons across all subject
 
 ---
 
-## Iteration 4.4 – Subject Archive Template
+## Iteration 4.4 – Subject Archive Template [x]
 
 Goal: Create dedicated subject pages that show the syllabus of lessons for that subject.
 

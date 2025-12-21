@@ -142,3 +142,17 @@ add_action('wp_enqueue_scripts', 'cssi_enqueue_assets');
 
 // Include Parsedown
 require_once get_template_directory() . '/Parsedown.php';
+
+/**
+ * Archive Ordering & Queries
+ */
+function cssi_adjust_archive_queries($query) {
+    if (!is_admin() && $query->is_main_query()) {
+        if (is_tax('subject') || is_post_type_archive('lesson')) {
+            $query->set('meta_key', 'chapter_number');
+            $query->set('orderby', 'meta_value_num');
+            $query->set('order', 'ASC');
+        }
+    }
+}
+add_action('pre_get_posts', 'cssi_adjust_archive_queries');
