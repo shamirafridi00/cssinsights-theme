@@ -41,8 +41,8 @@
                         $subjects = get_the_terms(get_the_ID(), 'subject');
                         $primary_subject = (!empty($subjects) && !is_wp_error($subjects)) ? $subjects[0] : null;
                     ?>
-                        <div class="group relative bg-white border border-slate-200 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/5 hover:border-blue-200">
-                            <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10"></a>
+                        <article class="group relative bg-white border border-slate-200 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/5 hover:border-blue-200">
+                            <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="Read <?php the_title_attribute(); ?>"></a>
                             <div class="flex items-start gap-6">
                                 <!-- Chapter Circle -->
                                 <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 font-mono text-sm font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
@@ -72,7 +72,7 @@
                                     <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     <?php endwhile; ?>
                 </div>
 

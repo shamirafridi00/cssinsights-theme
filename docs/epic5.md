@@ -2,7 +2,7 @@ Below are detailed **iterations for Epic 5: SEO, Performance, and Security**.
 
 ***
 
-## Iteration 5.1 – Semantic HTML Structure Site-wide
+## Iteration 5.1 – Semantic HTML Structure Site-wide [x]
 
 Goal: Ensure all templates produce clean, crawlable HTML that search engines understand as educational content.
 
