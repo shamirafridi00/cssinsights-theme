@@ -24,7 +24,7 @@ function cssi_register_lesson_cpt() {
         'menu_position'       => 5,
         'menu_icon'           => 'dashicons-welcome-learn-more',
         'show_in_rest'        => true, // Keep minimal Gutenberg support (title etc) but mostly we use meta box
-        'supports'            => ['title', 'comments', 'revisions', 'author'], // Removed 'editor' to force use of our Custom Meta Box
+        'supports'            => ['title', 'comments', 'revisions', 'author', 'thumbnail'], // Added 'thumbnail'
         'rewrite'             => ['slug' => 'lessons'],
         'capability_type'     => 'post',
     ];
@@ -80,7 +80,7 @@ function cssi_register_academic_cpts() {
         'menu_position' => 20,
         'menu_icon' => 'dashicons-media-text',
         'show_in_rest' => true,
-        'supports' => ['title', 'editor', 'author', 'revisions'],
+        'supports' => ['title', 'editor', 'author', 'revisions', 'thumbnail'],
         'rewrite' => ['slug' => 'css-syllabus'],
     ]);
 
@@ -97,7 +97,7 @@ function cssi_register_academic_cpts() {
         'menu_position' => 21,
         'menu_icon' => 'dashicons-archive',
         'show_in_rest' => true,
-        'supports' => ['title', 'editor', 'author', 'revisions'],
+        'supports' => ['title', 'editor', 'author', 'revisions', 'thumbnail'],
         'rewrite' => ['slug' => 'past-papers'],
     ]);
 }
@@ -169,9 +169,78 @@ function cssi_render_lesson_meta_box($post) {
 
     <div style="margin-bottom: 20px;">
         <label for="markdown_content" style="display:block; font-weight:bold; margin-bottom:5px;">Markdown Content</label>
-        <p class="description" style="margin-bottom:5px;">Paste your lesson content here. Support for headers (#), lists (-), etc.</p>
-        <textarea id="markdown_content" name="markdown_content" rows="20" style="width:100%; font-family:monospace;"><?php echo esc_textarea($content); ?></textarea>
+        
+        <!-- Markdown Toolbar -->
+        <div class="markdown-toolbar" style="background: #f0f0f1; border: 1px solid #ccd0d4; border-bottom: none; padding: 10px; border-radius: 4px 4px 0 0; display: flex; gap: 8px;">
+            <button type="button" class="button button-small" onclick="insertMarkdown('bold')"><b>B</b></button>
+            <button type="button" class="button button-small" onclick="insertMarkdown('italic')"><i>I</i></button>
+            <button type="button" class="button button-small" onclick="insertMarkdown('link')">Link</button>
+            <div style="width: 1px; background: #ccd0d4; margin: 0 4px;"></div>
+            <button type="button" class="button button-small action-add-media" id="cssi_add_markdown_image" title="Add Image from Media Library">
+                <span class="dashicons dashicons-admin-media" style="font-size: 16px; vertical-align: middle; margin-top: -3px;"></span> Media Library
+            </button>
+            <button type="button" class="button button-small" onclick="insertMarkdown('image_url')" title="Add Image via URL">
+                <span class="dashicons dashicons-format-image" style="font-size: 16px; vertical-align: middle; margin-top: -3px;"></span> Image URL
+            </button>
+        </div>
+
+        <textarea id="markdown_content" name="markdown_content" rows="20" style="width:100%; font-family:monospace; border-radius: 0 0 4px 4px; border-top:none;"><?php echo esc_textarea($content); ?></textarea>
     </div>
+
+    <script>
+    function insertMarkdown(type) {
+        const textarea = document.getElementById('markdown_content');
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const selectedText = textarea.value.substring(start, end);
+        let replacement = '';
+
+        switch(type) {
+            case 'bold': replacement = `**${selectedText || 'bold text'}**`; break;
+            case 'italic': replacement = `*${selectedText || 'italic text'}*`; break;
+            case 'link': 
+                const url = prompt('Enter URL:', 'https://');
+                if (url) replacement = `[${selectedText || 'link text'}](${url})`; 
+                break;
+            case 'image_url':
+                const imgUrl = prompt('Enter Image URL:', 'https://');
+                if (imgUrl) replacement = `![${selectedText || 'Image Description'}](${imgUrl})`;
+                break;
+        }
+
+        if (replacement) {
+            textarea.setRangeText(replacement, start, end, 'select');
+            textarea.focus();
+        }
+    }
+
+    // Media Library Integration
+    jQuery(document).ready(function($){
+        var mediaUploader;
+        $('#cssi_add_markdown_image').click(function(e) {
+            e.preventDefault();
+            if (mediaUploader) {
+                mediaUploader.open();
+                return;
+            }
+            mediaUploader = wp.media.frames.file_frame = wp.media({
+                title: 'Choose Image',
+                button: { text: 'Insert into Markdown' },
+                multiple: false
+            });
+            mediaUploader.on('select', function() {
+                var attachment = mediaUploader.state().get('selection').first().toJSON();
+                const textarea = document.getElementById('markdown_content');
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                const replacement = `![${attachment.alt || attachment.title}](${attachment.url})`;
+                textarea.setRangeText(replacement, start, end, 'select');
+                textarea.focus();
+            });
+            mediaUploader.open();
+        });
+    });
+    </script>
     <?php
 }
 
@@ -202,6 +271,14 @@ function cssi_save_lesson_details($post_id) {
     }
 }
 add_action('save_post', 'cssi_save_lesson_details');
+
+
+// Enqueue Admin Scripts for Media
+function cssi_admin_assets($hook) {
+    if ('post.php' != $hook && 'post-new.php' != $hook) return;
+    wp_enqueue_media();
+}
+add_action('admin_enqueue_scripts', 'cssi_admin_assets');
 
 
 // Defer Non-Critical CSS (Iteration 5.4)
