@@ -17,15 +17,15 @@
                 <span class="text-slate-900"><?php the_title(); ?></span>
             </nav>
             
-            <header class="max-w-4xl mb-12 animate-slide-up">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-[9px] font-black uppercase tracking-widest">Official Paper</span>
+            <header class="max-w-4xl mb-16 animate-slide-up">
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-black uppercase tracking-widest">Official Paper</span>
                     <?php if ($year) : ?>
-                        <span class="px-3 py-1 rounded-lg bg-blue-600 text-white text-[9px] font-black uppercase tracking-widest">Year <?php echo esc_html($year); ?></span>
+                        <span class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-black uppercase tracking-widest">Year <?php echo esc_html($year); ?></span>
                     <?php endif; ?>
                 </div>
 
-                <h1 class="text-xl lg:text-2xl font-black text-slate-900 tracking-tight leading-tight mb-8">
+                <h1 class="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-8">
                     <?php the_title(); ?> <span class="text-blue-600">Paper</span>
                 </h1>
                 
@@ -69,7 +69,6 @@
                             </div>
                             <div>
                                 <h2 class="text-2xl font-black text-emerald-900 tracking-tight">Official Solution</h2>
-                                <p class="text-sm text-emerald-600 font-medium">Detailed answers and key points</p>
                             </div>
                         </div>
                         <div class="academic-content prose prose-emerald max-w-none">
