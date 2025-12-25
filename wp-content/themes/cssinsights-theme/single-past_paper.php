@@ -56,33 +56,6 @@
                     </article>
                 </div>
 
-                <!-- Solution Section -->
-                <?php 
-                $solution_content = get_post_meta(get_the_ID(), '_pp_solution_content', true);
-                if ($solution_content) : 
-                ?>
-                <div id="solution" class="lg:col-span-8 animate-slide-up" style="animation-delay: 150ms;">
-                    <article class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-[3rem] p-8 md:p-16 border-2 border-emerald-200 shadow-[20px_20px_60px_rgba(16,185,129,0.1)]">
-                        <div class="flex items-center gap-3 mb-8">
-                            <div class="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center">
-                                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                            </div>
-                            <div>
-                                <h2 class="text-2xl font-black text-emerald-900 tracking-tight">Official Solution</h2>
-                            </div>
-                        </div>
-                        <div class="academic-content prose prose-emerald max-w-none">
-                            <?php 
-                            if (function_exists('cssi_smart_academic_formatter')) {
-                                echo cssi_smart_academic_formatter($solution_content);
-                            } else {
-                                echo wpautop($solution_content);
-                            }
-                            ?>
-                        </div>
-                    </article>
-                </div>
-                <?php endif; ?>
 
                 <!-- Sidebar -->
                 <aside class="lg:col-span-4 space-y-8 animate-slide-up" style="animation-delay: 200ms;">
@@ -100,6 +73,27 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Solution Available Card -->
+                    <?php
+                    $solution = get_posts([
+                        'post_type' => 'paper_solution',
+                        'meta_key' => '_solution_paper_id',
+                        'meta_value' => get_the_ID(),
+                        'posts_per_page' => 1
+                    ]);
+                    if ($solution) :
+                        $solution_post = $solution[0];
+                    ?>
+                    <div class="bg-emerald-600 rounded-[2.5rem] p-8 text-white relative overflow-hidden shadow-2xl">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-[60px] opacity-10 -mr-16 -mt-16"></div>
+                        <h3 class="text-xl font-bold mb-4">Solution Available</h3>
+                        <p class="text-emerald-100 text-sm mb-8">View detailed answers and explanations for this paper.</p>
+                        <a href="<?php echo get_permalink($solution_post->ID); ?>" class="block w-full py-4 bg-white text-emerald-600 font-bold rounded-2xl text-center hover:bg-emerald-50 transition-all shadow-lg hover:shadow-emerald-900/20">
+                            View Solution
+                        </a>
+                    </div>
+                    <?php endif; ?>
 
                     <!-- Paper Info -->
                     <div class="bg-white rounded-[2.5rem] p-8 border border-white shadow-sm">

@@ -181,10 +181,272 @@ function cssi_register_academic_cpts() {
 }
 add_action('init', 'cssi_register_academic_cpts');
 
+/**
+ * Register Paper Solution Custom Post Type (Epic 10 - Story 2.1)
+ */
+function cssi_register_solution_cpt() {
+    $labels = [
+        'name' => 'Paper Solutions',
+        'singular_name' => 'Solution',
+        'add_new' => 'Add New Solution',
+        'add_new_item' => 'Add New Solution',
+        'edit_item' => 'Edit Solution',
+        'new_item' => 'New Solution',
+        'view_item' => 'View Solution',
+        'search_items' => 'Search Solutions',
+        'not_found' => 'No solutions found',
+        'not_found_in_trash' => 'No solutions found in trash',
+        'menu_name' => 'Solutions',
+    ];
+
+    register_post_type('paper_solution', [
+        'labels' => $labels,
+        'public' => true,
+        'has_archive' => true,
+        'menu_position' => 22,
+        'menu_icon' => 'dashicons-yes-alt',
+        'show_in_rest' => false,
+        'supports' => ['title', 'editor', 'author', 'revisions'],
+        'rewrite' => ['slug' => 'solutions'],
+        'capability_type' => 'post',
+        'hierarchical' => false,
+    ]);
+}
+add_action('init', 'cssi_register_solution_cpt');
+
+/**
+ * Register MCQ Custom Post Type (Epic 10 - Story 4.1)
+ */
+function cssi_register_mcq_cpt() {
+    $labels = [
+        'name' => 'MCQs',
+        'singular_name' => 'MCQ Set',
+        'add_new' => 'Add New MCQ Set',
+        'add_new_item' => 'Add New MCQ Set',
+        'edit_item' => 'Edit MCQ Set',
+        'new_item' => 'New MCQ Set',
+        'view_item' => 'View MCQ Set',
+        'search_items' => 'Search MCQs',
+        'not_found' => 'No MCQ sets found',
+        'not_found_in_trash' => 'No MCQ sets found in trash',
+        'menu_name' => 'MCQs',
+    ];
+
+    register_post_type('mcq_set', [
+        'labels' => $labels,
+        'public' => true,
+        'has_archive' => true,
+        'menu_position' => 23,
+        'menu_icon' => 'dashicons-list-view',
+        'show_in_rest' => false,
+        'supports' => ['title', 'editor', 'author', 'revisions', 'thumbnail'],
+        'rewrite' => ['slug' => 'mcqs'],
+        'capability_type' => 'post',
+        'hierarchical' => false,
+    ]);
+}
+add_action('init', 'cssi_register_mcq_cpt');
+
+/**
+ * Admin Menu Organization - Epic 10 Story 5.1
+ * Reorder and enhance the WordPress dashboard for academic content management.
+ */
+function cssi_customize_admin_menu() {
+    global $submenu;
+
+    // 1. Rename and Add Submenus
+    
+    // Past Papers: All Papers | Add New
+    if (isset($submenu['edit.php?post_type=past_paper'])) {
+        $submenu['edit.php?post_type=past_paper'][5][0] = 'All Papers';
+    }
+
+    // Solutions: All Solutions | Add New | Linked Papers
+    if (isset($submenu['edit.php?post_type=paper_solution'])) {
+        $submenu['edit.php?post_type=paper_solution'][5][0] = 'All Solutions';
+        add_submenu_page(
+            'edit.php?post_type=paper_solution',
+            'Linked Papers',
+            'Linked Papers',
+            'edit_posts',
+            'edit.php?post_type=past_paper'
+        );
+    }
+
+    // MCQs: All MCQs | Add New | By Subject | By Difficulty
+    if (isset($submenu['edit.php?post_type=mcq_set'])) {
+        $submenu['edit.php?post_type=mcq_set'][5][0] = 'All MCQ Sets';
+        add_submenu_page(
+            'edit.php?post_type=mcq_set',
+            'By Subject',
+            'By Subject',
+            'edit_posts',
+            'edit-tags.php?taxonomy=subject&post_type=mcq_set'
+        );
+        add_submenu_page(
+            'edit.php?post_type=mcq_set',
+            'By Difficulty',
+            'By Difficulty',
+            'edit_posts',
+            'edit.php?post_type=mcq_set&orderby=meta_value\u0026meta_key=_mcq_difficulty'
+        );
+    }
+
+    // 2. Add Top-Level Menu Items for Taxonomies (Promote for faster access)
+    add_menu_page(
+        'Subjects',
+        'Subjects',
+        'edit_posts',
+        'edit-tags.php?taxonomy=subject',
+        '',
+        'dashicons-category',
+        24
+    );
+    add_menu_page(
+        'Subject Categories',
+        'Subject Categories',
+        'edit_posts',
+        'edit-tags.php?taxonomy=subject_category',
+        '',
+        'dashicons-tag',
+        25
+    );
+}
+add_action('admin_menu', 'cssi_customize_admin_menu', 999);
+
+/**
+ * Force structural menu order to group Academic content at the top
+ */
+function cssi_apply_custom_menu_order($menu_ord) {
+    if (!$menu_ord) return true;
+    
+    return array(
+        'index.php',                  // Dashboard
+        'separator1',                 // First separator
+        'edit.php?post_type=lesson',
+        'edit.php?post_type=syllabus',
+        'edit.php?post_type=past_paper',
+        'edit.php?post_type=paper_solution',
+        'edit.php?post_type=mcq_set',
+        'edit-tags.php?taxonomy=subject',
+        'edit-tags.php?taxonomy=subject_category',
+        'separator2',                 // Second separator
+        'upload.php',                 // Media
+        'edit.php?post_type=page',    // Pages
+        'edit-comments.php',          // Comments
+        'separator-last',             // Last separator
+        'themes.php',                 // Appearance
+        'plugins.php',                // Plugins
+        'users.php',                  // Users
+        'tools.php',                  // Tools
+        'options-general.php',        // Settings
+    );
+}
+add_filter('custom_menu_order', '__return_true');
+add_filter('menu_order', 'cssi_apply_custom_menu_order');
+
+/**
+ * Enqueue Custom Admin Styles - Epic 10 Story 5.2
+ */
+function cssi_enqueue_admin_styles() {
+    wp_enqueue_style('cssi-admin-styles', get_template_directory_uri() . '/admin-styles.css', [], '1.0.0');
+}
+add_action('admin_enqueue_scripts', 'cssi_enqueue_admin_styles');
+
+/**
+ * MCQ Meta Boxes (Epic 10 - Story 4.2)
+ */
+function cssi_add_mcq_meta() {
+    add_meta_box('cssi_mcq_details', 'MCQ Set Details', 'cssi_render_mcq_meta', 'mcq_set', 'side', 'high');
+}
+
+function cssi_render_mcq_meta($post) {
+    wp_nonce_field('cssi_mcq_save', 'cssi_mcq_nonce');
+    $year = get_post_meta($post->ID, '_mcq_year', true);
+    $total = get_post_meta($post->ID, '_mcq_total_questions', true);
+    $difficulty = get_post_meta($post->ID, '_mcq_difficulty', true);
+
+    echo '<div class="cssi-meta-field">';
+    echo '<label class="cssi-meta-label">Exam Year</label>';
+    echo '<input type="number" name="mcq_year" value="' . esc_attr($year) . '" class="cssi-meta-input" placeholder="e.g. 2024">';
+    echo '</div>';
+
+    echo '<div class="cssi-meta-field">';
+    echo '<label class="cssi-meta-label">Total Questions</label>';
+    echo '<input type="number" name="mcq_total_questions" value="' . esc_attr($total) . '" class="cssi-meta-input" placeholder="e.g. 20">';
+    echo '<span class="cssi-meta-desc">How many questions are in this set.</span>';
+    echo '</div>';
+
+    echo '<div class="cssi-meta-field">';
+    echo '<label class="cssi-meta-label">Difficulty Level</label>';
+    echo '<select name="mcq_difficulty" class="cssi-meta-input">';
+    echo '<option value="Easy" ' . selected($difficulty, 'Easy', false) . '>Easy</option>';
+    echo '<option value="Medium" ' . selected($difficulty, 'Medium', false) . '>Medium</option>';
+    echo '<option value="Hard" ' . selected($difficulty, 'Hard', false) . '>Hard</option>';
+    echo '</select>';
+    echo '</div>';
+}
+
+function cssi_save_mcq_meta($post_id) {
+    if (!isset($_POST['cssi_mcq_nonce']) || !wp_verify_nonce($_POST['cssi_mcq_nonce'], 'cssi_mcq_save')) return;
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+
+    if (isset($_POST['mcq_year'])) {
+        update_post_meta($post_id, '_mcq_year', sanitize_text_field($_POST['mcq_year']));
+    }
+    if (isset($_POST['mcq_total_questions'])) {
+        update_post_meta($post_id, '_mcq_total_questions', sanitize_text_field($_POST['mcq_total_questions']));
+    }
+    if (isset($_POST['mcq_difficulty'])) {
+        update_post_meta($post_id, '_mcq_difficulty', sanitize_text_field($_POST['mcq_difficulty']));
+    }
+}
+add_action('add_meta_boxes', 'cssi_add_mcq_meta');
+add_action('save_post', 'cssi_save_mcq_meta');
+
+/**
+ * Solution Meta Boxes (Epic 10 - Story 2.2)
+ */
+function cssi_add_solution_meta() {
+    add_meta_box('cssi_solution_link', 'Link to Past Paper', 'cssi_render_solution_link_meta', 'paper_solution', 'side', 'high');
+}
+
+function cssi_render_solution_link_meta($post) {
+    wp_nonce_field('cssi_solution_save', 'cssi_solution_nonce');
+    $linked_paper = get_post_meta($post->ID, '_solution_paper_id', true);
+
+    $papers = get_posts(['post_type' => 'past_paper', 'posts_per_page' => -1, 'orderby' => 'title', 'order' => 'ASC']);
+
+    echo '<div class="cssi-meta-field">';
+    echo '<label class="cssi-meta-label">Connect to Academic Paper</label>';
+    echo '<select name="solution_paper_id" class="cssi-meta-input">';
+    echo '<option value="">-- Select Paper --</option>';
+    foreach ($papers as $paper) {
+        $selected = ($linked_paper == $paper->ID) ? 'selected' : '';
+        echo '<option value="' . $paper->ID . '" ' . $selected . '>' . esc_html($paper->post_title) . '</option>';
+    }
+    echo '</select>';
+    echo '<span class="cssi-meta-desc">This solution will appear on the selected paper\'s page.</span>';
+    echo '</div>';
+}
+
+function cssi_save_solution_meta($post_id) {
+    if (!isset($_POST['cssi_solution_nonce']) || !wp_verify_nonce($_POST['cssi_solution_nonce'], 'cssi_solution_save')) return;
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+
+    if (isset($_POST['solution_paper_id'])) {
+        update_post_meta($post_id, '_solution_paper_id', intval($_POST['solution_paper_id']));
+    }
+}
+add_action('add_meta_boxes', 'cssi_add_solution_meta');
+add_action('save_post', 'cssi_save_solution_meta');
+
 // Connect them to Subject Taxonomy
 function cssi_add_taxonomies_to_academic_cpts() {
     register_taxonomy_for_object_type('subject', 'syllabus');
     register_taxonomy_for_object_type('subject', 'past_paper');
+    register_taxonomy_for_object_type('subject', 'paper_solution');
+    register_taxonomy_for_object_type('subject', 'mcq_set');
 }
 add_action('init', 'cssi_add_taxonomies_to_academic_cpts');
 
@@ -229,7 +491,7 @@ add_action('add_meta_boxes', 'cssi_add_syllabus_meta');
 
 function cssi_render_syllabus_meta($post) {
     wp_nonce_field('cssi_syllabus_save', 'cssi_syllabus_nonce');
-    echo '<div style="background: #f0f6ff; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 4px;">';
+    echo '<div class="cssi-admin-notice">';
     echo '<h4 style="margin: 0 0 12px 0; color: #1e40af; font-size: 14px;">📋 How to Add a Syllabus</h4>';
     echo '<ol style="margin: 0; padding-left: 20px; font-size: 13px; color: #475569; line-height: 1.8;">';
     echo '<li>Enter the <strong>subject name</strong> as the title (e.g., "Political Science")</li>';
@@ -263,18 +525,16 @@ function cssi_render_pp_meta($post) {
     
     wp_nonce_field('cssi_pp_save', 'cssi_pp_nonce');
     ?>
-    <p>
-        <label for="pp_year" style="font-weight:bold; display:block; margin-bottom:5px;">Examination Year</label>
-        <input type="number" id="pp_year" name="pp_year" value="<?php echo esc_attr($year); ?>" class="widefat" placeholder="e.g. 2024">
-    </p>
+    <div class="cssi-meta-field">
+        <label for="pp_year" class="cssi-meta-label">Examination Year</label>
+        <input type="number" id="pp_year" name="pp_year" value="<?php echo esc_attr($year); ?>" class="cssi-meta-input" placeholder="e.g. 2024">
+    </div>
     
-    <hr style="margin: 20px 0; border:0; border-top:1px solid #ccc;">
-    
-    <p>
-        <label for="pp_solution_content" style="font-weight:bold; display:block; margin-bottom:5px;">Solution / Key Points (Markdown)</label>
-        <textarea id="pp_solution_content" name="pp_solution_content" rows="10" class="widefat" style="font-family:monospace;"><?php echo esc_textarea($solution_content); ?></textarea>
-        <span class="description" style="display:block; margin-top:5px;">Enter the solution or analysis for this paper. Leave empty if no solution exists yet.</span>
-    </p>
+    <div class="cssi-meta-field">
+        <label for="pp_solution_content" class="cssi-meta-label">Solution / Key Points (Markdown)</label>
+        <textarea id="pp_solution_content" name="pp_solution_content" rows="10" class="cssi-meta-input" style="font-family:monospace;"><?php echo esc_textarea($solution_content); ?></textarea>
+        <span class="cssi-meta-desc">Enter the legacy solution content here if migrating from the old system. Recommended to use the new "Solutions" CPT instead.</span>
+    </div>
     <?php
 }
 
@@ -316,22 +576,23 @@ function cssi_render_lesson_meta_box($post) {
     $time    = get_post_meta($post->ID, 'estimated_reading_time', true);
     $content = get_post_meta($post->ID, 'markdown_content', true);
     ?>
-    <div style="margin-bottom: 20px;">
-        <label for="chapter_number" style="display:block; font-weight:bold; margin-bottom:5px;">Chapter Number</label>
-        <input type="number" id="chapter_number" name="chapter_number" value="<?php echo esc_attr($chapter); ?>" style="width:100%; max-width:100px;">
-        <p class="description">Order within the subject (e.g. 1, 2, 3)</p>
+    <div class="cssi-meta-field">
+        <label for="chapter_number" class="cssi-meta-label">Chapter Number</label>
+        <input type="number" id="chapter_number" name="chapter_number" value="<?php echo esc_attr($chapter); ?>" class="cssi-meta-input" style="max-width:150px;">
+        <span class="cssi-meta-desc">Logical order within the subject syllabus (e.g. 1, 2, 3)</span>
     </div>
 
-    <div style="margin-bottom: 20px;">
-        <label for="estimated_reading_time" style="display:block; font-weight:bold; margin-bottom:5px;">Estimated Reading Time (Minutes)</label>
-        <input type="number" id="estimated_reading_time" name="estimated_reading_time" value="<?php echo esc_attr($time); ?>" style="width:100%; max-width:100px;">
+    <div class="cssi-meta-field">
+        <label for="estimated_reading_time" class="cssi-meta-label">Estimated Reading Time (Minutes)</label>
+        <input type="number" id="estimated_reading_time" name="estimated_reading_time" value="<?php echo esc_attr($time); ?>" class="cssi-meta-input" style="max-width:150px;">
+        <span class="cssi-meta-desc">Time required for an average student to complete this lesson.</span>
     </div>
 
-    <div style="margin-bottom: 20px;">
-        <label for="markdown_content" style="display:block; font-weight:bold; margin-bottom:5px;">Markdown Content</label>
+    <div class="cssi-meta-field">
+        <label for="markdown_content" class="cssi-meta-label">Markdown content</label>
         
         <!-- Markdown Toolbar -->
-        <div class="markdown-toolbar" style="background: #f0f0f1; border: 1px solid #ccd0d4; border-bottom: none; padding: 10px; border-radius: 4px 4px 0 0; display: flex; gap: 8px;">
+        <div class="markdown-toolbar" style="background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: none; padding: 10px; border-radius: 12px 12px 0 0; display: flex; gap: 8px;">
             <button type="button" class="button button-small md-btn" data-type="bold"><b>B</b></button>
             <button type="button" class="button button-small md-btn" data-type="italic"><i>I</i></button>
             <button type="button" class="button button-small md-btn" data-type="link">Link</button>
@@ -822,10 +1083,143 @@ function cssi_smart_academic_formatter($content) {
     return $content;
 }
 
+/**
+ * MCQ Content Formatter (Epic 10 - Story 4.3)
+ * Parses raw MCQ text into interactive study blocks.
+ */
+function cssi_format_mcq_content($content) {
+    if (empty($content)) return $content;
+
+    // Normalize line endings
+    $content = str_replace(["\r\n", "\r"], "\n", $content);
+    
+    // Split by question number (e.g. "1. ", "55.")
+    $questions = preg_split('/(?=^\d+\.[\s]*)/m', $content, -1, PREG_SPLIT_NO_EMPTY);
+    
+    if (empty($questions)) return $content;
+
+    $output = '<div class="mcqs-container space-y-8">';
+    
+    foreach ($questions as $q_block) {
+        $lines = explode("\n", trim($q_block));
+        $q_text = '';
+        $options = [];
+        $answer = '';
+        $explanation = '';
+        
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if (empty($line)) continue;
+
+            // 1. Question Text (First line starting with number)
+            if (preg_match('/^\d+\.\s+(.*)$/', $line, $matches) && empty($q_text)) {
+                $q_text = $matches[1];
+            }
+            // 2. Options (A, B, C, D)
+            elseif (preg_match('/^\(([A-D])\)\s+(.*)$/i', $line, $matches)) {
+                $options[strtoupper($matches[1])] = $matches[2];
+            }
+            // 3. Answer
+            elseif (preg_match('/^Answer:\s*([A-D])/i', $line, $matches)) {
+                $answer = strtoupper($matches[1]);
+            }
+            // 4. Explanation
+            elseif (preg_match('/^Explanation:\s*(.*)$/i', $line, $matches)) {
+                $explanation = $matches[1];
+            }
+            // Append remaining text to explanation if answer is already found
+            elseif (!empty($answer)) {
+                $explanation .= ' ' . $line;
+            }
+        }
+
+        if (empty($q_text)) continue;
+
+        $output .= '<div class="mcq-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 animate-slide-up">';
+        $output .= '<div class="flex gap-6 mb-8">';
+        $output .= '<div class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-black text-sm">#</div>';
+        $output .= '<h3 class="text-xl font-bold text-slate-800 leading-tight pt-1">' . esc_html($q_text) . '</h3>';
+        $output .= '</div>';
+
+        // Options Grid
+        $output .= '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">';
+        foreach (['A', 'B', 'C', 'D'] as $key) {
+            if (!isset($options[$key])) continue;
+            
+            $is_correct = ($key === $answer);
+            $class = 'p-5 rounded-2xl border border-slate-50 bg-slate-50 text-slate-600 font-bold text-sm transition-all hover:border-blue-200';
+            
+            $output .= '<div class="mcq-option ' . $class . '" data-correct="' . ($is_correct ? 'true' : 'false') . '">';
+            $output .= '<span class="inline-block w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-400 text-center leading-8 text-[11px] font-black mr-4 uppercase">' . $key . '</span>';
+            $output .= esc_html($options[$key]);
+            $output .= '</div>';
+        }
+        $output .= '</div>';
+
+        // Interactive Footer
+        $output .= '<div class="flex items-center justify-between pt-6 border-t border-slate-50">';
+        $output .= '<button type="button" class="mcq-reveal-btn text-[10px] font-black uppercase tracking-[0.2em] text-blue-600 hover:text-blue-700 flex items-center gap-2">';
+        $output .= '<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>';
+        $output .= 'Show Answer</button>';
+        $output .= '</div>';
+
+        // Hidden Explanation
+        if (!empty($explanation)) {
+            $output .= '<div class="mcq-explanation hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-100">';
+            $output .= '<div class="flex items-start gap-3">';
+            $output .= '<span class="flex-shrink-0 w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black text-[10px]">!</span>';
+            $output .= '<div class="text-sm text-emerald-800 leading-relaxed"><strong class="block mb-1 uppercase tracking-widest text-[10px] text-emerald-600">Why this is correct:</strong>' . esc_html($explanation) . '</div>';
+            $output .= '</div>';
+            $output .= '</div>';
+        }
+
+        $output .= '</div>';
+    }
+
+    $output .= '</div>';
+
+    // Inline Script for Interaction (Simple Vanilla JS)
+    $output .= '<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll(".mcq-reveal-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                const card = this.closest(".mcq-card");
+                const explanation = card.querySelector(".mcq-explanation");
+                const options = card.querySelectorAll(".mcq-option");
+                
+                // Highlight correct option
+                options.forEach(opt => {
+                    if (opt.dataset.correct === "true") {
+                        opt.classList.remove("bg-slate-50", "text-slate-600");
+                        opt.classList.add("bg-emerald-600", "text-white", "border-emerald-600");
+                        const badge = opt.querySelector("span");
+                        badge.classList.remove("text-slate-400", "bg-white");
+                        badge.classList.add("text-emerald-300", "bg-emerald-700/50", "border-emerald-500/50");
+                    }
+                });
+
+                if (explanation) explanation.classList.remove("hidden");
+                this.classList.add("opacity-20", "pointer-events-none");
+                this.innerHTML = "Answer Revealed";
+            });
+        });
+    });
+    </script>';
+
+    return $output;
+}
+
 function cssi_apply_academic_formatting($content) {
-    if (get_post_type() === 'syllabus' || get_post_type() === 'past_paper') {
+    $post_type = get_post_type();
+    
+    if ($post_type === 'syllabus' || $post_type === 'past_paper' || $post_type === 'paper_solution') {
         return cssi_smart_academic_formatter($content);
     }
+    
+    if ($post_type === 'mcq_set') {
+        return cssi_format_mcq_content($content);
+    }
+
     return $content;
 }
 add_filter('the_content', 'cssi_apply_academic_formatting', 9);

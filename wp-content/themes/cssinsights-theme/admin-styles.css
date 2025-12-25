@@ -1,0 +1,138 @@
+/* 
+ * CSS Insights Admin Styles
+ * Epic 10 Story 5.2 - Premium Admin UI Refinement
+ */
+
+/**
+ * 1. Sidebar Menu Color-Coding
+ */
+#adminmenu li.menu-top:hover div.wp-menu-image:before,
+#adminmenu li.menu-top.wp-has-current-submenu div.wp-menu-image:before {
+    color: #fff !important;
+}
+
+/* Lessons - Blue */
+#menu-posts-lesson .wp-menu-image:before { color: #3b82f6 !important; }
+#menu-posts-lesson:hover .wp-menu-image:before, 
+#menu-posts-lesson.wp-has-current-submenu .wp-menu-image:before { background: #3b82f6 !important; border-radius: 8px; }
+
+/* Syllabus - Indigo */
+#menu-posts-syllabus .wp-menu-image:before { color: #6366f1 !important; }
+#menu-posts-syllabus:hover .wp-menu-image:before, 
+#menu-posts-syllabus.wp-has-current-submenu .wp-menu-image:before { background: #6366f1 !important; border-radius: 8px; }
+
+/* Past Papers - Amber */
+#menu-posts-past_paper .wp-menu-image:before { color: #f59e0b !important; }
+#menu-posts-past_paper:hover .wp-menu-image:before, 
+#menu-posts-past_paper.wp-has-current-submenu .wp-menu-image:before { background: #f59e0b !important; border-radius: 8px; }
+
+/* Solutions - Emerald */
+#menu-posts-paper_solution .wp-menu-image:before { color: #10b981 !important; }
+#menu-posts-paper_solution:hover .wp-menu-image:before, 
+#menu-posts-paper_solution.wp-has-current-submenu .wp-menu-image:before { background: #10b981 !important; border-radius: 8px; }
+
+/* MCQs - Violet */
+#menu-posts-mcq_set .wp-menu-image:before { color: #8b5cf6 !important; }
+#menu-posts-mcq_set:hover .wp-menu-image:before, 
+#menu-posts-mcq_set.wp-has-current-submenu .wp-menu-image:before { background: #8b5cf6 !important; border-radius: 8px; }
+
+/* Taxonomies */
+#toplevel_page_edit-tags-taxonomy-subject .wp-menu-image:before { color: #94a3b8 !important; }
+#toplevel_page_edit-tags-taxonomy-subject_category .wp-menu-image:before { color: #94a3b8 !important; }
+
+/**
+ * 2. Modern Meta Box Layouts
+ */
+.postbox {
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+    overflow: hidden;
+}
+
+.postbox-header {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.postbox-header h2 {
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-size: 11px !important;
+    color: #475569 !important;
+}
+
+/* Custom Field Styling inside Meta Boxes */
+.cssi-meta-field {
+    padding: 20px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.cssi-meta-field:last-child {
+    border-bottom: none;
+}
+
+.cssi-meta-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.cssi-meta-input {
+    width: 100%;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #fff !important;
+    transition: all 0.2s;
+}
+
+.cssi-meta-input:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+    outline: none !important;
+}
+
+.cssi-meta-desc {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #64748b;
+    font-style: italic;
+}
+
+/**
+ * 3. Editor Experience Enhancement
+ */
+#post-body-content #titlediv #title {
+    padding: 15px 20px !important;
+    height: auto !important;
+    font-size: 1.8em !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #fff !important;
+    line-height: 1.2 !important;
+}
+
+#wp-content-wrap {
+    border-radius: 12px !important;
+    overflow: hidden;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.wp-editor-tabs button {
+    border-radius: 8px 8px 0 0 !important;
+}
+
+/* Custom Alert in Admin */
+.cssi-admin-notice {
+    background: #f0f9ff !important;
+    border-left: 4px solid #0ea5e9 !important;
+    padding: 15px 20px !important;
+    border-radius: 0 12px 12px 0 !important;
+    margin: 20px 0 !important;
+}

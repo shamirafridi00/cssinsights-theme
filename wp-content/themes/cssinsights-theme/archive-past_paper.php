@@ -201,7 +201,17 @@
                 if ($query->have_posts()) :
                     while ($query->have_posts()) : $query->the_post();
                         $year = get_post_meta(get_the_ID(), '_pp_year', true);
-                        $has_solution = get_post_meta(get_the_ID(), '_pp_solution_content', true);
+                        
+                        // Check for solution in new CPT (Epic 10)
+                        $solution_query = get_posts([
+                            'post_type' => 'paper_solution',
+                            'meta_key' => '_solution_paper_id',
+                            'meta_value' => get_the_ID(),
+                            'posts_per_page' => 1,
+                            'fields' => 'ids'
+                        ]);
+                        $solution_id = !empty($solution_query) ? $solution_query[0] : null;
+                        
                         $subjects = get_the_terms(get_the_ID(), 'subject');
                         $subject_name = (!empty($subjects) && !is_wp_error($subjects)) ? $subjects[0]->name : 'General';
                 ?>
@@ -213,7 +223,7 @@
                             <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-widest">
                                 <?php echo $year ?: 'N/A'; ?>
                             </span>
-                            <?php if ($has_solution) : ?>
+                            <?php if ($solution_id) : ?>
                                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-[10px] font-black uppercase tracking-widest">
                                     <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                     Solution
@@ -237,8 +247,8 @@
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                                 View Paper
                             </a>
-                            <?php if ($has_solution) : ?>
-                            <a href="<?php the_permalink(); ?>#solution" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-600 font-bold text-xs hover:bg-emerald-600 hover:text-white transition-all transform hover:scale-105" title="View Solution">
+                            <?php if ($solution_id) : ?>
+                            <a href="<?php echo get_permalink($solution_id); ?>" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-600 font-bold text-xs hover:bg-emerald-600 hover:text-white transition-all transform hover:scale-105" title="View Official Solution">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             </a>
                             <?php endif; ?>
