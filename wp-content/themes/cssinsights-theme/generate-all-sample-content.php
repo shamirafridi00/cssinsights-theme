@@ -21,6 +21,7 @@ $subjects = [
     'current-affairs' => cssi_get_term_id('current-affairs'),
     'islamic-studies' => cssi_get_term_id('islamic-studies'),
     'general-science' => cssi_get_term_id('general-science-ability'),
+    'computer-science' => cssi_get_term_id('computer-science'),
 ];
 
 echo "--- Generating Past Papers ---\n";
@@ -338,6 +339,91 @@ Answer: B
 (D) Boutros Boutros-Ghali
 Answer: B
 "
+    ],
+    [
+        'title' => 'English Vocabulary Challenge 2024',
+        'subject' => $subjects['english-precis'],
+        'year' => '2024',
+        'difficulty' => 'Hard',
+        'total' => 5,
+        'content' => "1. Choose the synonym of: **Obfuscate**
+(A) Clarify
+(B) Confuse
+(C) Illuminate
+(D) Expose
+Answer: B
+Explanation: Obfuscate means to bewilder or render obscure.
+
+2. Choose the antonym of: **Ephemeral**
+(A) Short-lived
+(B) Transitory
+(C) Eternal
+(D) Fleeting
+Answer: C
+Explanation: Ephemeral means lasting for a very short time.
+
+3. Complete the idiom: To leave no stone _______
+(A) unturned
+(B) unrolled
+(C) moved
+(D) thrown
+Answer: A
+
+4. Analogy -> Lion : Roar :: Snake : ?
+(A) Hiss
+(B) Bark
+(C) Bleat
+(D) Trumpet
+Answer: A
+
+5. One who hates mankind is called a:
+(A) Philanthropist
+(B) Misogynist
+(C) Misanthrope
+(D) Altruist
+Answer: C"
+    ],
+    [
+        'title' => 'Computer Science Fundamentals',
+        'subject' => $subjects['computer-science'],
+        'year' => '2023',
+        'difficulty' => 'Medium',
+        'total' => 5,
+        'content' => "1. The brain of the computer is:
+(A) RAM
+(B) Hard Drive
+(C) CPU
+(D) Motherboard
+Answer: C
+
+2. Which is NOT an Operating System?
+(A) Windows
+(B) Linux
+(C) Oracle
+(D) macOS
+Answer: C
+Explanation: Oracle is a database management system.
+
+3. HTML stands for:
+(A) Hyper Text Markup Language
+(B) High Tech Markup Language
+(C) Hyper Transfer Markup Language
+(D) Home Tool Markup Language
+Answer: A
+
+4. 1 Byte is equal to:
+(A) 4 bits
+(B) 8 bits
+(C) 16 bits
+(D) 32 bits
+Answer: B
+
+5. Which protocol is used to browse websites?
+(A) FTP
+(B) SMTP
+(C) HTTP
+(D) TCP
+Answer: C"
     ]
 ];
 
