@@ -51,75 +51,81 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <div id="nav-app" v-cloak>
-    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
-        <nav class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between">
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100 shadow-sm">
+        <nav class="max-w-[1440px] mx-auto px-6 h-16 lg:h-20 flex items-center justify-between relative">
             <!-- Logo -->
-            <div class="flex items-center gap-2">
-                <a href="<?php echo home_url(); ?>" class="text-2xl font-black text-slate-900 tracking-tighter hover:text-blue-600 transition-colors">
+            <div class="flex items-center gap-2 relative z-50">
+                <a href="<?php echo home_url(); ?>" class="text-xl lg:text-2xl font-black text-slate-900 tracking-tighter hover:text-blue-600 transition-colors">
                     CSS<span class="text-blue-600">Insights</span>
                 </a>
             </div>
             
             <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center gap-8">
+            <div class="hidden md:flex items-center gap-1">
                 <?php
-                wp_nav_menu([
-                    'theme_location' => 'primary-menu',
-                    'container'      => false,
-                    'menu_class'     => 'flex items-center gap-8',
-                    'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-                    'fallback_cb'    => '__return_false',
-                ]);
-                ?>
-                <!-- Fallback if menu not set -->
-                <?php if (!has_nav_menu('primary-menu')) : ?>
-                    <ul class="flex items-center gap-8 list-none">
-                        <li><a href="<?php echo home_url(); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Home</a></li>
-                        <li><a href="<?php echo home_url(); ?>#subjects" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Subjects</a></li>
-                        <li><a href="<?php echo get_post_type_archive_link('lesson'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Lessons</a></li>
-                        <li><a href="<?php echo get_post_type_archive_link('syllabus'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Syllabus</a></li>
-                        <li><a href="<?php echo get_post_type_archive_link('past_paper'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Past Papers</a></li>
-                        <li><a href="<?php echo home_url('/about'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">About</a></li>
-                        <li><a href="<?php echo home_url('/contact'); ?>" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors uppercase tracking-widest">Contact</a></li>
+                if (has_nav_menu('primary-menu')) {
+                    wp_nav_menu([
+                        'theme_location' => 'primary-menu',
+                        'container'      => false,
+                        'menu_class'     => 'flex items-center',
+                        'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
+                        'link_before'    => '<span class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all">',
+                        'link_after'     => '</span>',
+                        'fallback_cb'    => '__return_false',
+                    ]);
+                } else {
+                    ?>
+                    <ul class="flex items-center list-none">
+                        <li><a href="<?php echo home_url(); ?>" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all">Home</a></li>
+                        <li><a href="<?php echo get_post_type_archive_link('lesson'); ?>" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all">Lessons</a></li>
+                        <li><a href="<?php echo home_url('/css-syllabus'); ?>" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all">Syllabus</a></li>
+                        <li><a href="<?php echo get_post_type_archive_link('past_paper'); ?>" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all">Past Papers</a></li>
+                        <li><a href="<?php echo home_url('/about'); ?>" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all">About</a></li>
+                        <li><a href="<?php echo home_url('/contact'); ?>" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all">Contact</a></li>
                     </ul>
-                <?php endif; ?>
+                    <?php
+                }
+                ?>
             </div>
 
-            <!-- Header Actions & Search -->
-            <div class="flex items-center gap-4">
-                <!-- Overlay Search (Doesn't push layout) -->
-                <div class="relative flex items-center justify-end">
-                    <div :class="searchOpen ? 'w-64 lg:w-96 opacity-100 pointer-events-auto' : 'w-0 opacity-0 pointer-events-none'" 
-                         class="absolute right-full mr-4 transition-all duration-500 ease-elastic">
-                        <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="relative">
+            <!-- Full Screen Search Overlay -->
+            <transition
+                enter-active-class="transition duration-300 ease-out"
+                enter-from-class="opacity-0 scale-95"
+                enter-to-class="opacity-100 scale-100"
+                leave-active-class="transition duration-200 ease-in"
+                leave-from-class="opacity-100 scale-100"
+                leave-to-class="opacity-0 scale-95"
+            >
+                <div v-if="searchOpen" class="absolute inset-0 bg-white z-[60] flex items-center px-6">
+                    <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="w-full flex items-center gap-4">
+                        <div class="relative flex-1">
                             <input type="search" ref="searchInput" name="s" 
-                                   placeholder="Search assets..." 
-                                   class="w-full bg-slate-100 border-2 border-slate-200 rounded-2xl py-2 pl-4 pr-10 text-sm focus:border-blue-500 focus:bg-white focus:ring-0 transition-all shadow-xl"
+                                   placeholder="Search for lessons, papers, or syllabus..." 
+                                   class="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-3 pl-12 pr-4 text-base focus:border-blue-500 focus:bg-white outline-none transition-all"
                                    value="<?php echo get_search_query(); ?>">
-                            <input type="hidden" name="post_type" value="lesson">
-                            <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                        </form>
-                    </div>
-                    
-                    <button @click="toggleSearch" 
-                            class="p-2.5 text-slate-500 hover:text-blue-600 transition-all rounded-2xl hover:bg-blue-50 relative z-10" 
-                            aria-label="Toggle Search">
-                        <svg v-if="!searchOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                        <svg v-else class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-                    </button>
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        </div>
+                        <button type="button" @click="searchOpen = false" class="p-3 text-slate-400 hover:text-slate-900 transition-colors">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                        </button>
+                    </form>
                 </div>
+            </transition>
 
-                <!-- Mobile Menu Toggle -->
-                <button @click="mobileMenuOpen = !mobileMenuOpen" 
-                        class="md:hidden p-2.5 text-slate-500 hover:text-slate-900 transition-colors rounded-2xl hover:bg-slate-100" 
-                        aria-label="Menu">
+            <!-- Actions -->
+            <div class="flex items-center gap-2 relative z-50">
+                <button @click="toggleSearch" class="p-2.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-2xl transition-all">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                </button>
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2.5 text-slate-500 hover:bg-slate-50 rounded-2xl transition-all">
                     <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
                     <svg v-else class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </div>
         </nav>
 
-        <!-- Mobile Menu Overlay (Refined Transition) -->
+        <!-- Mobile Menu -->
         <transition
             enter-active-class="transition duration-300 ease-out"
             enter-from-class="opacity-0 -translate-y-4"
@@ -128,30 +134,17 @@
             leave-from-class="opacity-100 translate-y-0"
             leave-to-class="opacity-0 -translate-y-4"
         >
-            <div v-if="mobileMenuOpen" 
-                 class="md:hidden absolute top-20 left-0 w-full bg-white border-b border-gray-100 shadow-xl overflow-hidden z-40">
-            <div class="px-6 py-8">
-                <?php
-                wp_nav_menu([
-                    'theme_location' => 'primary-menu',
-                    'container'      => false,
-                    'menu_class'     => 'flex flex-col gap-6',
-                    'fallback_cb'    => '__return_false',
-                ]);
-                ?>
-                <?php if (!has_nav_menu('primary-menu')) : ?>
-                    <ul class="flex flex-col gap-6 list-none">
-                        <li><a href="<?php echo home_url(); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Home</a></li>
-                        <li><a href="<?php echo home_url(); ?>#subjects" class="text-lg font-bold text-slate-900 tracking-tight">Subjects</a></li>
-                        <li><a href="<?php echo get_post_type_archive_link('lesson'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Lessons</a></li>
-                        <li><a href="<?php echo get_post_type_archive_link('syllabus'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Syllabus</a></li>
-                        <li><a href="<?php echo get_post_type_archive_link('past_paper'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Past Papers</a></li>
-                        <li><a href="<?php echo home_url('/about'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">About</a></li>
-                        <li><a href="<?php echo home_url('/contact'); ?>" class="text-lg font-bold text-slate-900 tracking-tight">Contact</a></li>
-                    </ul>
-                <?php endif; ?>
+            <div v-if="mobileMenuOpen" class="md:hidden bg-white border-b border-gray-100 shadow-xl py-6 px-6">
+                <ul class="flex flex-col gap-2 list-none">
+                    <li><a href="<?php echo home_url(); ?>" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-900 hover:bg-blue-50 hover:text-blue-600 transition-all">Home</a></li>
+                    <li><a href="<?php echo get_post_type_archive_link('lesson'); ?>" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-900 hover:bg-blue-50 hover:text-blue-600 transition-all">Lessons</a></li>
+                    <li><a href="<?php echo home_url('/css-syllabus'); ?>" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-900 hover:bg-blue-50 hover:text-blue-600 transition-all">Syllabus</a></li>
+                    <li><a href="<?php echo get_post_type_archive_link('past_paper'); ?>" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-900 hover:bg-blue-50 hover:text-blue-600 transition-all">Past Papers</a></li>
+                    <li><a href="<?php echo home_url('/about'); ?>" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-900 hover:bg-blue-50 hover:text-blue-600 transition-all">About</a></li>
+                    <li><a href="<?php echo home_url('/contact'); ?>" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-900 hover:bg-blue-50 hover:text-blue-600 transition-all">Contact</a></li>
+                </ul>
             </div>
-        </div>
+        </transition>
     </header>
 
     <script>

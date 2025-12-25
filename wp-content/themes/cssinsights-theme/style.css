@@ -720,3 +720,214 @@ img {
     text-decoration: none;
     transition: color 0.2s;
 }
+
+/* ============================================
+   ACADEMIC CONTENT STYLING (Syllabus & Papers)
+   ============================================ */
+
+.academic-content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #334155;
+}
+
+/* Headings in Academic Content */
+.academic-content h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.academic-content h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Paragraphs */
+.academic-content p {
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+}
+
+/* Lists */
+.academic-content ul,
+.academic-content ol {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.academic-content li {
+    margin-bottom: 0.75rem;
+    line-height: 1.7;
+}
+
+/* Links */
+.academic-content a {
+    color: #2563eb;
+    text-decoration: none;
+    border-bottom: 1px solid #93c5fd;
+    transition: all 0.2s;
+}
+
+.academic-content a:hover {
+    color: #1d4ed8;
+    border-bottom-color: #2563eb;
+}
+
+/* Tables */
+.academic-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.academic-content th,
+.academic-content td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.academic-content th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.academic-content tr:last-child td {
+    border-bottom: none;
+}
+
+.academic-content tr:hover {
+    background: #f8fafc;
+}
+
+/* Code and Pre */
+.academic-content code {
+    background: #f1f5f9;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+    color: #e11d48;
+}
+
+.academic-content pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 1.5rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 2rem 0;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.academic-content pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+}
+
+/* Blockquotes */
+.academic-content blockquote {
+    border-left: 4px solid #3b82f6;
+    margin: 2rem 0;
+    padding: 1rem 1.5rem;
+    background: #eff6ff;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: #475569;
+}
+
+/* Images */
+.academic-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 2rem auto;
+    display: block;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Horizontal Rules */
+.academic-content hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+    margin: 3rem 0;
+}
+
+/* Strong and Em */
+.academic-content strong {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.academic-content em {
+    font-style: italic;
+    color: #475569;
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+    .academic-content {
+        font-size: 1rem;
+    }
+    
+    .academic-content h2 {
+        font-size: 1.75rem;
+        margin-top: 2rem;
+    }
+    
+    .academic-content h3 {
+        font-size: 1.35rem;
+        margin-top: 1.75rem;
+    }
+    
+    .academic-content table {
+        font-size: 0.9rem;
+    }
+    
+    .academic-content th,
+    .academic-content td {
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Print Styles for Syllabus */
+@media print {
+    .academic-content {
+        font-size: 11pt;
+        line-height: 1.6;
+    }
+    
+    .academic-content h2 {
+        page-break-after: avoid;
+        font-size: 16pt;
+    }
+    
+    .academic-content h3 {
+        page-break-after: avoid;
+        font-size: 14pt;
+    }
+    
+    .academic-content a {
+        color: #000;
+        text-decoration: underline;
+    }
+}

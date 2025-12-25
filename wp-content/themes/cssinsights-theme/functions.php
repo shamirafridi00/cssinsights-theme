@@ -1,5 +1,8 @@
 <?php
 
+// Include setup script for default categories
+require_once get_template_directory() . '/setup-categories.php';
+
 // Register lesson CPT
 function cssi_register_lesson_cpt() {
     $labels = [
@@ -23,7 +26,7 @@ function cssi_register_lesson_cpt() {
         'has_archive'         => true,
         'menu_position'       => 5,
         'menu_icon'           => 'dashicons-welcome-learn-more',
-        'show_in_rest'        => true, // Keep minimal Gutenberg support (title etc) but mostly we use meta box
+        'show_in_rest'        => false, // Disable Gutenberg to ensure our custom meta boxes and markdown toolbar work as designed
         'supports'            => ['title', 'comments', 'revisions', 'author', 'thumbnail'], // Added 'thumbnail'
         'rewrite'             => ['slug' => 'lessons'],
         'capability_type'     => 'post',
@@ -63,23 +66,98 @@ function cssi_register_subject_taxonomy() {
 add_action('init', 'cssi_register_subject_taxonomy');
 
 /**
- * Register Academic Custom Post Types (Iteration 7.1/2)
+ * SEO Optimization for Syllabus System (Iteration 8.1 - Year field removed)
+ */
+function cssi_syllabus_seo_head() {
+    if (is_singular('syllabus')) {
+        // Add canonical URL pointing to the main syllabus page
+        echo '<link rel="canonical" href="' . get_permalink() . '" />' . "\n";
+        
+        // Add meta description
+        $subjects = get_the_terms(get_the_ID(), 'subject');
+        $primary_subject = (!empty($subjects) && !is_wp_error($subjects)) ? $subjects[0] : null;
+        
+        $categories = get_the_terms(get_the_ID(), 'subject_category');
+        $primary_category = (!empty($categories) && !is_wp_error($categories)) ? $categories[0] : null;
+        
+        $description = 'Official CSS Examination syllabus';
+        if ($primary_subject) {
+            $description .= ' for ' . $primary_subject->name;
+        }
+        if ($primary_category) {
+            $description .= ' (' . $primary_category->name . ')';
+        }
+        $description .= '. Complete course outline and topics for FPSC CSS competitive exam preparation.';
+        
+        echo '<meta name="description" content="' . esc_attr($description) . '" />' . "\n";
+        
+        // Add structured data
+        echo '<script type="application/ld+json">' . "\n";
+        echo '{
+            "@context": "https://schema.org",
+            "@type": "LearningResource",
+            "name": "' . esc_js(get_the_title()) . '",
+            "description": "' . esc_js($description) . '",
+            "educationalLevel": "Advanced",
+            "teaches": "CSS Competitive Examination Preparation",
+            "audience": {
+                "@type": "EducationalAudience",
+                "educationalRole": "student"
+            },
+            "provider": {
+                "@type": "Organization",
+                "name": "CSS Insights"
+            }
+        }' . "\n";
+        echo '</script>' . "\n";
+    }
+}
+add_action('wp_head', 'cssi_syllabus_seo_head');
+
+/**
+ * Add noindex to subject tab content to avoid duplicate content
+ */
+function cssi_subject_tab_noindex() {
+    if (is_tax('subject')) {
+        echo '<meta name="robots" content="index, follow, noimageindex" />' . "\n";
+    }
+}
+add_action('wp_head', 'cssi_subject_tab_noindex');
+
+/**
+ * Force Classic Editor for Academic Post Types
+ */
+function cssi_disable_gutenberg($current_status, $post_type) {
+    if (in_array($post_type, ['lesson', 'syllabus', 'past_paper'])) return false;
+    return $current_status;
+}
+add_filter('use_block_editor_for_post_type', 'cssi_disable_gutenberg', 10, 2);
+
+/**
+ * Register Academic Custom Post Types (Iteration 8.1)
  */
 function cssi_register_academic_cpts() {
     // Syllabus CPT
     register_post_type('syllabus', [
         'labels' => [
-            'name' => 'Syllabus',
+            'name' => 'CSS Syllabus',
             'singular_name' => 'Syllabus',
             'menu_name' => 'CSS Syllabus',
-            'add_new' => 'Add New Syllabus',
+            'add_new' => 'Add New',
+            'add_new_item' => 'Add New Syllabus',
+            'edit_item' => 'Edit Syllabus',
+            'new_item' => 'New Syllabus',
+            'view_item' => 'View Syllabus',
             'all_items' => 'All Syllabus',
+            'search_items' => 'Search Syllabi',
+            'not_found' => 'No syllabi found',
+            'not_found_in_trash' => 'No syllabi found in Trash',
         ],
         'public' => true,
         'has_archive' => true,
         'menu_position' => 20,
         'menu_icon' => 'dashicons-media-text',
-        'show_in_rest' => true,
+        'show_in_rest' => false,
         'supports' => ['title', 'editor', 'author', 'revisions', 'thumbnail'],
         'rewrite' => ['slug' => 'css-syllabus'],
     ]);
@@ -96,7 +174,7 @@ function cssi_register_academic_cpts() {
         'has_archive' => true,
         'menu_position' => 21,
         'menu_icon' => 'dashicons-archive',
-        'show_in_rest' => true,
+        'show_in_rest' => false,
         'supports' => ['title', 'editor', 'author', 'revisions', 'thumbnail'],
         'rewrite' => ['slug' => 'past-papers'],
     ]);
@@ -111,6 +189,67 @@ function cssi_add_taxonomies_to_academic_cpts() {
 add_action('init', 'cssi_add_taxonomies_to_academic_cpts');
 
 /**
+ * Register Subject Category Taxonomy for Syllabus
+ */
+function cssi_register_subject_category_taxonomy() {
+    $labels = [
+        'name' => 'Subject Categories',
+        'singular_name' => 'Subject Category',
+        'search_items' => 'Search Categories',
+        'all_items' => 'All Categories',
+        'parent_item' => 'Parent Category',
+        'parent_item_colon' => 'Parent Category:',
+        'edit_item' => 'Edit Category',
+        'update_item' => 'Update Category',
+        'add_new_item' => 'Add New Category',
+        'new_item_name' => 'New Category Name',
+        'menu_name' => 'Subject Categories',
+    ];
+
+    $args = [
+        'labels' => $labels,
+        'hierarchical' => true,
+        'public' => true,
+        'show_in_rest' => true,
+        'rewrite' => ['slug' => 'category'],
+        'show_admin_column' => true,
+    ];
+
+    register_taxonomy('subject_category', ['syllabus'], $args);
+}
+add_action('init', 'cssi_register_subject_category_taxonomy');
+
+/**
+ * Syllabus Meta Boxes (Iteration 8.1 - Instructions Only, No Year Field)
+ */
+function cssi_add_syllabus_meta() {
+    add_meta_box('cssi_syllabus_details', 'Quick Guide', 'cssi_render_syllabus_meta', 'syllabus', 'side', 'high');
+}
+add_action('add_meta_boxes', 'cssi_add_syllabus_meta');
+
+function cssi_render_syllabus_meta($post) {
+    wp_nonce_field('cssi_syllabus_save', 'cssi_syllabus_nonce');
+    echo '<div style="background: #f0f6ff; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 4px;">';
+    echo '<h4 style="margin: 0 0 12px 0; color: #1e40af; font-size: 14px;">📋 How to Add a Syllabus</h4>';
+    echo '<ol style="margin: 0; padding-left: 20px; font-size: 13px; color: #475569; line-height: 1.8;">';
+    echo '<li>Enter the <strong>subject name</strong> as the title (e.g., "Political Science")</li>';
+    echo '<li>Select the <strong>Subject</strong> from the dropdown on the right →</li>';
+    echo '<li>Select the <strong>Subject Category</strong> (Compulsory, Optional, or GROUP I-VIII) →</li>';
+    echo '<li>Paste the <strong>syllabus content</strong> in the editor above</li>';
+    echo '<li>Click <strong>Publish</strong> - Done! ✨</li>';
+    echo '</ol>';
+    echo '<p style="margin: 12px 0 0 0; padding-top: 12px; border-top: 1px solid #cbd5e1; font-size: 12px; color: #64748b; font-style: italic;">The content will be automatically formatted with beautiful styling!</p>';
+    echo '</div>';
+}
+
+function cssi_save_syllabus_meta($post_id) {
+    if (!isset($_POST['cssi_syllabus_nonce']) || !wp_verify_nonce($_POST['cssi_syllabus_nonce'], 'cssi_syllabus_save')) return;
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+    // No additional meta to save - using taxonomies instead
+}
+add_action('save_post', 'cssi_save_syllabus_meta');
+
+/**
  * Past Paper Meta Boxes (Year)
  */
 function cssi_add_past_paper_meta() {
@@ -120,15 +259,36 @@ add_action('add_meta_boxes', 'cssi_add_past_paper_meta');
 
 function cssi_render_pp_meta($post) {
     $year = get_post_meta($post->ID, '_pp_year', true);
+    $solution_content = get_post_meta($post->ID, '_pp_solution_content', true);
+    
     wp_nonce_field('cssi_pp_save', 'cssi_pp_nonce');
-    echo '<label for="pp_year">Examination Year</label>';
-    echo '<input type="number" id="pp_year" name="pp_year" value="'.esc_attr($year).'" class="widefat" placeholder="e.g. 2024">';
+    ?>
+    <p>
+        <label for="pp_year" style="font-weight:bold; display:block; margin-bottom:5px;">Examination Year</label>
+        <input type="number" id="pp_year" name="pp_year" value="<?php echo esc_attr($year); ?>" class="widefat" placeholder="e.g. 2024">
+    </p>
+    
+    <hr style="margin: 20px 0; border:0; border-top:1px solid #ccc;">
+    
+    <p>
+        <label for="pp_solution_content" style="font-weight:bold; display:block; margin-bottom:5px;">Solution / Key Points (Markdown)</label>
+        <textarea id="pp_solution_content" name="pp_solution_content" rows="10" class="widefat" style="font-family:monospace;"><?php echo esc_textarea($solution_content); ?></textarea>
+        <span class="description" style="display:block; margin-top:5px;">Enter the solution or analysis for this paper. Leave empty if no solution exists yet.</span>
+    </p>
+    <?php
 }
 
 function cssi_save_pp_meta($post_id) {
     if (!isset($_POST['cssi_pp_nonce']) || !wp_verify_nonce($_POST['cssi_pp_nonce'], 'cssi_pp_save')) return;
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
-    if (isset($_POST['pp_year'])) update_post_meta($post_id, '_pp_year', sanitize_text_field($_POST['pp_year']));
+    
+    if (isset($_POST['pp_year'])) {
+        update_post_meta($post_id, '_pp_year', sanitize_text_field($_POST['pp_year']));
+    }
+    
+    if (isset($_POST['pp_solution_content'])) {
+        update_post_meta($post_id, '_pp_solution_content', $_POST['pp_solution_content']);
+    }
 }
 add_action('save_post', 'cssi_save_pp_meta');
 
@@ -172,14 +332,14 @@ function cssi_render_lesson_meta_box($post) {
         
         <!-- Markdown Toolbar -->
         <div class="markdown-toolbar" style="background: #f0f0f1; border: 1px solid #ccd0d4; border-bottom: none; padding: 10px; border-radius: 4px 4px 0 0; display: flex; gap: 8px;">
-            <button type="button" class="button button-small" onclick="insertMarkdown('bold')"><b>B</b></button>
-            <button type="button" class="button button-small" onclick="insertMarkdown('italic')"><i>I</i></button>
-            <button type="button" class="button button-small" onclick="insertMarkdown('link')">Link</button>
+            <button type="button" class="button button-small md-btn" data-type="bold"><b>B</b></button>
+            <button type="button" class="button button-small md-btn" data-type="italic"><i>I</i></button>
+            <button type="button" class="button button-small md-btn" data-type="link">Link</button>
             <div style="width: 1px; background: #ccd0d4; margin: 0 4px;"></div>
             <button type="button" class="button button-small action-add-media" id="cssi_add_markdown_image" title="Add Image from Media Library">
                 <span class="dashicons dashicons-admin-media" style="font-size: 16px; vertical-align: middle; margin-top: -3px;"></span> Media Library
             </button>
-            <button type="button" class="button button-small" onclick="insertMarkdown('image_url')" title="Add Image via URL">
+            <button type="button" class="button button-small md-btn" data-type="image_url" title="Add Image via URL">
                 <span class="dashicons dashicons-format-image" style="font-size: 16px; vertical-align: middle; margin-top: -3px;"></span> Image URL
             </button>
         </div>
@@ -188,36 +348,43 @@ function cssi_render_lesson_meta_box($post) {
     </div>
 
     <script>
-    function insertMarkdown(type) {
-        const textarea = document.getElementById('markdown_content');
-        const start = textarea.selectionStart;
-        const end = textarea.selectionEnd;
-        const selectedText = textarea.value.substring(start, end);
-        let replacement = '';
-
-        switch(type) {
-            case 'bold': replacement = `**${selectedText || 'bold text'}**`; break;
-            case 'italic': replacement = `*${selectedText || 'italic text'}*`; break;
-            case 'link': 
-                const url = prompt('Enter URL:', 'https://');
-                if (url) replacement = `[${selectedText || 'link text'}](${url})`; 
-                break;
-            case 'image_url':
-                const imgUrl = prompt('Enter Image URL:', 'https://');
-                if (imgUrl) replacement = `![${selectedText || 'Image Description'}](${imgUrl})`;
-                break;
-        }
-
-        if (replacement) {
-            textarea.setRangeText(replacement, start, end, 'select');
-            textarea.focus();
-        }
-    }
-
-    // Media Library Integration
     jQuery(document).ready(function($){
+        const textarea = document.getElementById('markdown_content');
+
+        function insertFormatting(type) {
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selectedText = textarea.value.substring(start, end);
+            let replacement = '';
+
+            switch(type) {
+                case 'bold': replacement = `**${selectedText || 'bold text'}**`; break;
+                case 'italic': replacement = `*${selectedText || 'italic text'}*`; break;
+                case 'link': 
+                    const url = prompt('Enter URL:', 'https://');
+                    if (url) replacement = `[${selectedText || 'link text'}](${url})`; 
+                    break;
+                case 'image_url':
+                    const imgUrl = prompt('Enter Image URL:', 'https://');
+                    if (imgUrl) replacement = `![${selectedText || 'Image Description'}](${imgUrl})`;
+                    break;
+            }
+
+            if (replacement) {
+                textarea.setRangeText(replacement, start, end, 'select');
+                textarea.focus();
+            }
+        }
+
+        // Handle Toolbar Buttons
+        $('.md-btn').on('click', function(e) {
+            e.preventDefault();
+            insertFormatting($(this).data('type'));
+        });
+
+        // Media Library Integration
         var mediaUploader;
-        $('#cssi_add_markdown_image').click(function(e) {
+        $('#cssi_add_markdown_image').on('click', function(e) {
             e.preventDefault();
             if (mediaUploader) {
                 mediaUploader.open();
@@ -230,7 +397,6 @@ function cssi_render_lesson_meta_box($post) {
             });
             mediaUploader.on('select', function() {
                 var attachment = mediaUploader.state().get('selection').first().toJSON();
-                const textarea = document.getElementById('markdown_content');
                 const start = textarea.selectionStart;
                 const end = textarea.selectionEnd;
                 const replacement = `![${attachment.alt || attachment.title}](${attachment.url})`;
@@ -241,7 +407,7 @@ function cssi_render_lesson_meta_box($post) {
         });
     });
     </script>
-    <?php
+<?php
 }
 
 function cssi_save_lesson_details($post_id) {
@@ -361,6 +527,10 @@ function cssi_seo_titles($title_parts) {
         $title_parts['title'] = ($chapter ? "Chapter $chapter: " : "") . get_the_title();
         if ($subject) $title_parts['site'] = $subject . ' | CSS Insights';
     } 
+    elseif (is_singular('syllabus')) {
+        $title_parts['title'] = get_the_title();
+        $title_parts['tagline'] = 'Official CSS Examination Syllabus';
+    }
     elseif (is_tax('subject')) {
         $term = get_queried_object();
         $title_parts['title'] = $term->name . " Syllabus (" . $term->count . " Lessons)";
@@ -459,7 +629,7 @@ function cssi_adjust_archive_queries($query) {
 add_action('pre_get_posts', 'cssi_adjust_archive_queries');
 
 /**
- * Site-wide Breadcrumbs (Iteration 4.8)
+ * Site-wide Breadcrumbs (Iteration 4.8 / 8.3)
  */
 function cssi_breadcrumbs() {
     $home_url = home_url();
@@ -489,6 +659,16 @@ function cssi_breadcrumbs() {
         
         echo '<span class="text-gray-300">/</span>';
         echo '<span class="text-slate-900">Lesson ' . esc_html(get_post_meta(get_the_ID(), 'chapter_number', true)) . '</span>';
+    }
+    elseif (is_post_type_archive('syllabus')) {
+        echo '<span class="text-gray-300">/</span>';
+        echo '<span class="text-slate-900">CSS Syllabus</span>';
+    }
+    elseif (is_singular('syllabus')) {
+        echo '<span class="text-gray-300">/</span>';
+        echo '<a href="' . $home_url . '/css-syllabus" class="hover:text-slate-900 transition-colors">CSS Syllabus</a>';
+        echo '<span class="text-gray-300">/</span>';
+        echo '<span class="text-slate-900">' . get_the_title() . '</span>';
     }
     elseif (is_search()) {
         echo '<span class="text-gray-300">/</span>';
@@ -600,45 +780,46 @@ function cssi_moderation_message($message) {
 function cssi_smart_academic_formatter($content) {
     if (empty($content)) return $content;
     
-    $post_type = get_post_type();
+    // Initialize Parsedown
+    $parsedown = new Parsedown();
+    $parsedown->setSafeMode(false);
     
-    // Header Detection (Common for both)
-    // 1. Title/Paper Header Section
+    // 1. PAPER HEADER - More compact
     $content = preg_replace(
-        '/PAPER:\s*([^\(]*)\s*\((.*)MARKS\)/i',
-        '<div class="mb-12 p-10 rounded-[2.5rem] bg-slate-900 text-white shadow-2xl skew-x-[-1deg]"><h2 class="text-4xl lg:text-5xl font-black tracking-tighter uppercase mb-4 skew-x-[1deg]">$1</h2><div class="flex items-center gap-3 text-blue-400 font-bold uppercase tracking-[0.2em] text-xs skew-x-[1deg]"><span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> Total Marks: $2</div></div>',
+        '/PAPER:\s*([^\(\n]+?)\s*\(([^\)]+MARKS)\)/i',
+        '<div class="not-prose mb-8 p-6 lg:p-10 rounded-2xl bg-slate-900 text-white shadow-xl"><h2 class="text-base lg:text-lg font-black tracking-tight mb-2 leading-tight">$1</h2><div class="flex items-center gap-2 text-blue-400 font-bold uppercase tracking-wider text-[9px]"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> $2</div></div>',
         $content
     );
 
-    // 2. Part/Section Header
+    // 2. PART/SECTION HEADERS - Slimmer
     $content = preg_replace(
-        '/(Part|Section)\s*-\s*([A-Z0-9])\s*\((.*)\)/i',
-        '<div class="mt-16 mb-10 group"><div class="flex items-center gap-4 mb-4"><div class="h-px bg-blue-100 flex-grow"></div><span class="px-6 py-2 rounded-2xl bg-blue-50 text-blue-600 font-black text-sm uppercase tracking-widest border border-blue-100">$1 $2</span><div class="h-px bg-blue-100 flex-grow"></div></div><div class="text-center text-xs text-slate-400 font-bold uppercase tracking-widest">$3</div></div>',
+        '/Part[-\s]*(I{1,3}|IV|V|VI|VII|VIII|IX|X|1|2|3|4|5)\s*\(([^\)]+)\)\s*(?:(\d+)\s*Marks)?/i',
+        '<div class="not-prose mt-10 mb-6 flex items-center gap-4"><div class="h-px bg-slate-200 flex-grow"></div><span class="px-4 py-1.5 rounded-lg bg-slate-50 text-slate-600 font-bold text-[10px] uppercase tracking-[0.2em] border border-slate-200">Part $1</span><div class="h-px bg-slate-200 flex-grow"></div></div><div class="text-center mb-8"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">$2</p></div>',
         $content
     );
 
-    // 3. Question/Topic Numbers (e.g. Q.1 or I.)
+    // 3. ROMAN NUMERAL SECTIONS - Refined
     $content = preg_replace(
-        '/^([Q|I|V|X]+)\.?\s+(.*)/m',
-        '<div class="mt-8 mb-4 flex gap-6 group"><div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-sm font-black text-slate-300 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">$1</div><div class="text-lg lg:text-xl font-bold text-slate-800 leading-snug pt-2 group-hover:text-slate-900 transition-colors">$2</div></div>',
+        '/^(I{1,3}|IV|V|VI|VII|VIII|IX|X|XI|XII)\.\s+(.+)$/m',
+        '<div class="not-prose mt-6 mb-4 flex gap-4 group"><div class="flex-shrink-0 w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-[10px] font-black text-slate-400 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all">$1</div><div class="flex-1 pt-1"><h3 class="text-base font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition-colors">$2</h3></div></div>',
         $content
     );
 
-    // 4. Reading Lists (For Syllabus)
-    if ($post_type === 'syllabus') {
-        $content = str_replace(
-            'SUGGESTED READINGS',
-            '<div class="mt-24 pt-16 border-t-2 border-slate-100"><h3 class="text-3xl font-black text-slate-900 mb-10 uppercase tracking-tighter">Recommended Bibliography</h3>',
-            $content
-        );
-        $content = preg_replace(
-            '/^(\d+)\.\s*([^\.\n]+)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*[^\d\n]*)$/m',
-            '<div class="flex items-center gap-4 p-4 mb-2 rounded-2xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100 group"><span class="text-xs font-bold text-slate-300 group-hover:text-blue-500">$1</span><div class="flex-grow font-bold text-slate-700">$2</div><div class="text-sm italic text-slate-400">$3</div></div>',
-            $content
-        );
+    // Standard Markdown
+    $content = $parsedown->text($content);
+
+    // 4. SUGGESTED READINGS - Compact
+    $content = preg_replace(
+        '/(SUGGESTED READINGS|RECOMMENDED BOOKS|BIBLIOGRAPHY)/i',
+        '<div class="not-prose mt-10 pt-6 border-t border-slate-100"><h3 class="text-lg font-black text-slate-900 mb-4 uppercase tracking-tight flex items-center gap-2"><svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg> Bibliography</h3></div>',
+        $content
+    );
+
+    if (strpos($content, '<p>') !== false) {
+        $content = str_replace('<p>', '<p class="text-sm text-slate-600 leading-relaxed mb-4">', $content);
     }
 
-    return nl2br($content);
+    return $content;
 }
 
 function cssi_apply_academic_formatting($content) {

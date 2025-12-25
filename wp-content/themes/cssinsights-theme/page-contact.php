@@ -13,13 +13,20 @@ get_header(); ?>
                 <!-- Left: Content & Contact Details -->
                 <div class="animate-hero">
                     <header class="mb-12">
-                        <?php cssi_breadcrumbs(); ?>
-                        <h1 class="text-4xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-tight mb-8">
-                            Let's Talk <span class="text-blue-600">Success.</span>
-                        </h1>
-                        <p class="text-xl text-slate-500 leading-relaxed font-medium">
-                            Have questions about our CSS syllabus or need technical support? We're here to help you navigate your preparation journey.
-                        </p>
+                        <div class="bg-white rounded-[2.5rem] p-10 lg:p-14 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden">
+                            <!-- Decorative blur -->
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50/50 rounded-full blur-3xl -mr-32 -mt-32"></div>
+                            
+                            <div class="relative z-10">
+                                <?php cssi_breadcrumbs(); ?>
+                                <h1 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight mt-6 mb-6">
+                                    Let's Talk <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Success.</span>
+                                </h1>
+                                <p class="text-lg text-slate-600 leading-relaxed font-medium max-w-xl">
+                                    Have questions about our CSS syllabus or need technical support? We're here to help you navigate your preparation journey.
+                                </p>
+                            </div>
+                        </div>
                     </header>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">

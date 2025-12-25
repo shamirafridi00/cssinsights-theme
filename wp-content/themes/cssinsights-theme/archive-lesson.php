@@ -2,18 +2,23 @@
 
 <main id="primary" class="site-main bg-gray-50 min-h-screen pb-20">
     <!-- Archive Header -->
-    <header class="bg-white border-b border-gray-200 py-16 mb-12">
-        <div class="max-w-[1440px] mx-auto px-6">
-            <div class="max-w-4xl">
-                <!-- Breadcrumbs -->
-                <?php cssi_breadcrumbs(); ?>
+    <!-- Archive Header -->
+    <!-- Archive Header -->
+    <header class="py-10 lg:py-12">
+        <div class="max-w-[1440px] mx-auto px-6 text-center">
+            <div class="bg-white rounded-[2rem] p-8 lg:p-12 border border-slate-100 shadow-sm relative overflow-hidden inline-block w-full">
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-6">
+                        Learning Catalog
+                    </div>
 
-                <h1 class="text-4xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
-                    Engineering Knowledge
-                </h1>
-                <p class="text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl">
-                    Browse our complete catalog of CSS preparation lessons across all subjects.
-                </p>
+                    <h1 class="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+                        CSS Subject <span class="text-blue-600">Hub</span>
+                    </h1>
+                    <p class="text-base text-slate-500 leading-relaxed font-medium">
+                        Comprehensive lessons and study guides for every subject in the CSS examination.
+                    </p>
+                </div>
             </div>
         </div>
     </header>
@@ -21,7 +26,7 @@
     <!-- Content -->
     <div class="max-w-[1440px] mx-auto px-6">
         <div class="max-w-4xl">
-            <div class="mb-8 flex items-center justify-between">
+            <div class="mb-8 mt-16 flex items-center justify-between">
                 <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-3">
                     <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>

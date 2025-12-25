@@ -1,4 +1,5 @@
 <?php get_header(); 
+// Subject Hub Template V2.1
 $current_term = get_queried_object();
 $subject_name = $current_term->name;
 $lesson_count = $current_term->count;
@@ -123,18 +124,59 @@ $papers_query = new WP_Query([
         <!-- Tab: Syllabus -->
         <div v-show="activeTab === 'syllabus'" class="animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div class="max-w-5xl">
-                <?php if ($syllabus_query->have_posts()) : while ($syllabus_query->have_posts()) : $syllabus_query->the_post(); ?>
-                    <div class="bg-white p-10 lg:p-20 rounded-[3rem] border border-slate-100 shadow-xl shadow-blue-900/5">
-                        <div class="academic-content">
-                            <?php the_content(); ?>
+                <?php 
+                if ($syllabus_query->have_posts()) : while ($syllabus_query->have_posts()) : $syllabus_query->the_post(); 
+                    $categories = get_the_terms(get_the_ID(), 'subject_category');
+                    $primary_category = (!empty($categories) && !is_wp_error($categories)) ? $categories[0] : null;
+                ?>
+                    <div class="bg-white p-8 lg:p-16 rounded-[3rem] border border-slate-100 shadow-2xl shadow-blue-900/5 relative overflow-hidden">
+                        <!-- Decorative background -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50/50 rounded-full blur-3xl -mr-32 -mt-32"></div>
+                        
+                        <div class="relative z-10">
+                            <div class="mb-10 flex flex-wrap items-center gap-4">
+                                <?php if ($primary_category) : ?>
+                                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600 text-white text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-blue-500/20">
+                                        <?php echo esc_html($primary_category->name); ?>
+                                    </span>
+                                <?php endif; ?>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                                    Official Course Outline
+                                </span>
+                            </div>
+
+                            <h2 class="text-3xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-8">
+                                <?php the_title(); ?>
+                            </h2>
+                            
+                            <div class="academic-content prose prose-lg max-w-none mb-12">
+                                <?php 
+                                // The content will be automatically formatted by the 'the_content' filter (priority 9)
+                                the_content(); 
+                                ?>
+                            </div>
+                            
+                            <div class="pt-10 border-t border-slate-50 flex flex-wrap gap-4">
+                                <a href="<?php the_permalink(); ?>" class="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 text-white rounded-2xl hover:bg-blue-600 transition-all duration-300 font-bold group shadow-xl shadow-slate-900/10">
+                                    View Full Syllabus Page
+                                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                                </a>
+                                <button onclick="window.print()" class="inline-flex items-center gap-2 px-8 py-4 bg-white border border-slate-200 text-slate-600 rounded-2xl hover:bg-slate-50 transition-all font-bold">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+                                    Print Syllabus
+                                </button>
+                            </div>
                         </div>
                     </div>
                 <?php endwhile; wp_reset_postdata(); else : ?>
-                    <div class="py-20 text-center bg-white rounded-[3rem] border border-dashed border-slate-200">
-                        <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6 text-slate-200">
-                            <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                    <div class="py-24 text-center bg-white rounded-[3rem] border-2 border-dashed border-slate-100">
+                        <div class="w-24 h-24 bg-blue-50/50 rounded-full flex items-center justify-center mx-auto mb-8 text-blue-200">
+                            <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                         </div>
-                        <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">Official Syllabus Pending Publication</p>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 tracking-tight">Official Syllabus Pending</h3>
+                        <p class="text-slate-500 max-w-md mx-auto leading-relaxed">
+                            The official examination syllabus for <?php echo esc_html($subject_name); ?> has not been published to this hub yet. Check back soon for the complete course outline.
+                        </p>
                     </div>
                 <?php endif; ?>
             </div>

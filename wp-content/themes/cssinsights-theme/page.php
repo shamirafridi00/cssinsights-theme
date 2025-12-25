@@ -1,20 +1,27 @@
 <?php get_header(); ?>
 
 <?php while (have_posts()) : the_post(); ?>
-    <main id="primary" class="site-main py-12 lg:py-20 bg-gray-50/50 min-h-screen">
+    <main id="primary" class="site-main py-16 lg:py-24 bg-gray-50/50 min-h-screen">
         <div class="max-w-[1440px] mx-auto px-6">
             
             <!-- PAGE HEADER -->
-            <header class="max-w-4xl mb-12 lg:mb-16">
-                <?php cssi_breadcrumbs(); ?>
-                <h1 class="text-4xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
-                    <?php the_title(); ?>
-                </h1>
-                <?php if (has_excerpt()) : ?>
-                    <p class="text-xl lg:text-2xl text-slate-500 font-medium leading-relaxed max-w-3xl">
-                        <?php echo get_the_excerpt(); ?>
-                    </p>
-                <?php endif; ?>
+            <header class="relative mb-16 lg:mb-24">
+                <div class="bg-white rounded-[2.5rem] p-10 lg:p-16 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden">
+                    <!-- Decorative element -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50/50 rounded-full blur-3xl -mr-32 -mt-32"></div>
+                    
+                    <div class="relative z-10">
+                        <?php cssi_breadcrumbs(); ?>
+                        <h1 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight mt-6 mb-6">
+                            <?php the_title(); ?>
+                        </h1>
+                        <?php if (has_excerpt()) : ?>
+                            <p class="text-lg lg:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl">
+                                <?php echo get_the_excerpt(); ?>
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                </div>
             </header>
 
             <!-- PAGE CONTENT -->

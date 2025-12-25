@@ -99,3 +99,8 @@ Produce clear, developer-friendly documentation in `.md` files and define a safe
 ---
 
 When you are ready, the next step is to convert each epic into user stories (for example, “As a CSS student, I want a TOC on each lesson so I can jump to specific sections quickly”), and then into concrete tasks you can track and implement.
+***
+
+## Epic 7: Advanced Academic Infrastructure & SEO Scaling
+## Epic 8: Enhanced Syllabus System with Subject-Based Organization
+## Epic 9: Master Exam Hub & Unified Search
