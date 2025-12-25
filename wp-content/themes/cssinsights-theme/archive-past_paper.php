@@ -24,7 +24,7 @@
                 <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-2xl shadow-slate-200/50 border border-slate-200/50">
                     
                     <!-- Subject Pills -->
-                    <div class="mb-6">
+                    <div class="mb-6 mt-6">
                         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
                             Filter by Subject
@@ -43,7 +43,7 @@
                             echo '</a>';
                             
                             // Subject Pills
-                            $subjects = get_terms(['taxonomy' => 'subject', 'hide_empty' => true]);
+                            $subjects = get_terms(['taxonomy' => 'subject', 'hide_empty' => false]);
                             foreach ($subjects as $subject) :
                                 $count = $subject->count;
                                 $link = add_query_arg('subject_id', $subject->term_id, $base_url);
@@ -55,7 +55,7 @@
                                 ?>
                                 <a href="<?php echo esc_url($link); ?>" class="<?php echo $active_class; ?> px-4 py-2.5 rounded-xl font-bold text-sm transition-all transform hover:scale-105 flex items-center gap-2">
                                     <span><?php echo esc_html($subject->name); ?></span>
-                                    <span class="<?php echo $is_active ? 'bg-white/20' : 'bg-slate-200'; ?> px-2 py-0.5 rounded-full text-xs font-black"><?php echo $count; ?></span>
+                                    <span class="<?php echo $is_active ? 'bg-white/20' : 'bg-slate-200'; ?> px-2 py-0.5 rounded-full text-xs font-black"><?php echo $count > 0 ? $count : '0'; ?></span>
                                 </a>
                             <?php endforeach; ?>
                         </div>
